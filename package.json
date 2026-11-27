@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "preview": "remotion render ViltroxReel out/preview.mp4 --scale=0.6667 --crf=23",
+    "preview": "remotion render ViltroxReel out/preview.mp4 --crf=24 --log=error",
     "render": "remotion render ViltroxReel out/final.mp4 --crf=16"
   },
   "dependencies": {

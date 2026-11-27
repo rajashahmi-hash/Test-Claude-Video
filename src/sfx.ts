@@ -7,9 +7,10 @@ const cues: Cue[] = [];
 const add = (at: number, file: string, vol: number) => cues.push({at: Math.round(at), file, vol});
 
 // HOOK — boom on frame 0, cha-ching on the price, hit on the question
-add(0, 'impact', 0.55);
-add(wordAt('hook', 'RM').s - 2, 'chaching', 0.32);
-add(wordAt('hook', 'RM').e + 4, 'impact_soft', 0.4);
+add(0, 'impact', 0.5);
+add(7, 'chaching', 0.3);
+add(16, 'impact_soft', 0.38);
+add(wordAt('hook', 'RM').s - 1, 'pop', 0.25);
 
 // TITLE CARD
 add(s('title').start - 4, 'whoosh_a', 0.45);
@@ -48,7 +49,7 @@ add(wordAt('v_heavy', 'berat').s, 'warn', 0.32);
 // BERBALOI stamp — riser builds into the slam
 const worth = wordAt('worth', 'berbaloi');
 add(worth.s - 44, 'riser', 0.3);
-add(worth.s - 1, 'impact', 0.62);
+add(worth.s - 1, 'impact', 0.5);
 
 // RECO + CTA
 add(s('reco').start + 4, 'pop', 0.35);

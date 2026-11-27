@@ -105,7 +105,6 @@ const Hook: React.FC = () => {
   const s = segByTag('hook');
   const {fps} = useVideoConfig();
   const f = useCurrentFrame();
-  const rmWord = s.words!.find((w) => w.w.startsWith('RM'))!;
   const line = (txt: string, at: number, size: number, color = 'white') => {
     const p = spring({frame: f - at, fps, config: {damping: 11, stiffness: 260}});
     return (
@@ -133,11 +132,11 @@ const Hook: React.FC = () => {
         <Center y={SAFE.top + 20}>
           {line('LENS BAWAH', 0, 92)}
           <div style={{height: 8}} />
-          {line('RM2000', rmWord.s - 2, 170, ACCENT)}
+          {line('RM2000', 7, 170, ACCENT)}
           <div style={{height: 14}} />
           <div style={{transform: `rotate(-2deg)`}}>
             {(() => {
-              const at = rmWord.e + 4;
+              const at = 16;
               const p = spring({frame: f - at, fps, config: {damping: 12, stiffness: 200}});
               return (
                 <div
@@ -170,7 +169,7 @@ const TitleCard: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <Appear from={s.start} to={s.start + s.dur + 70}>
+    <Appear from={s.start} to={s.start + s.dur + 8}>
       {(p, local) => {
         const chips = ['AUTOFOCUS', 'SONY E', '< RM2000'];
         return (

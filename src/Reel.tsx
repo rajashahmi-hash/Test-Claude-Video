@@ -95,10 +95,10 @@ const VoiceTrack: React.FC = () => (
 const Music: React.FC = () => {
   const curve = useMemo(() => {
     const n = TOTAL + END_CARD;
-    const target = new Array(n).fill(0.085);
+    const target = new Array(n).fill(0.15);
     for (const s of SEGS)
-      if (s.kind === 'broll') for (let i = s.start; i < s.start + s.dur; i++) target[i] = 0.32;
-    for (let i = TOTAL; i < n; i++) target[i] = 0.3;
+      if (s.kind === 'broll') for (let i = s.start; i < s.start + s.dur; i++) target[i] = 0.85;
+    for (let i = TOTAL; i < n; i++) target[i] = 0.7;
     // smooth (~0.3 s) so the ducking breathes instead of jumping
     const sm: number[] = [];
     const W = 9;
