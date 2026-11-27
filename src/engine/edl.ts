@@ -21,6 +21,7 @@ export type Edl = {
   seg: (tag: string) => Seg;
   word: (tag: string, prefix: string) => Word;
   end: (tag: string) => number;
+  has: (tag: string) => boolean;
 };
 
 export const makeEdl = (json: EdlJson): Edl => {
@@ -35,6 +36,7 @@ export const makeEdl = (json: EdlJson): Edl => {
     total: json.total,
     seg,
     end: (tag) => seg(tag).start + seg(tag).dur,
+    has: (tag) => segs.some((x) => x.tag === tag),
     word: (tag, prefix) => {
       const w = seg(tag).words!.find((x) => x.w.toLowerCase().replace(/[^\w]/g, '').startsWith(prefix.toLowerCase()));
       if (!w) throw new Error(`no word ${prefix} in ${tag}`);

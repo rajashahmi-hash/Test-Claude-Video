@@ -1,0 +1,21 @@
+A, B, C, D, E, F = ("20261127_144833", "20261127_145017", "20261127_145247",
+                    "20261127_150012", "20261127_150239", "20261127_150417")
+PLAN = [
+    dict(t="talk", clip=B, a=21.50, b=26.40, cap="Boleh tak lens ni, kita beli di harga bawah RM2000?",
+         video=dict(clip=F, a=4.2), tag="hook"),
+    dict(t="talk", clip=B, a=10.85, b=15.35, cap="Lens Viltrox 50mm f1.4 Pro", tag="title"),
+    dict(t="broll", clip=C, a=21.0, b=31.0, speed=4.0, tag="ramp0"),
+    dict(t="talk", clip=C, a=36.40, b=39.50, cap="Dapat free Kenko optical filter", tag="gift"),
+    dict(t="broll", clip=C, a=118.0, b=151.0, speed=11.0, tag="ramp2"),
+    dict(t="talk", clip=C, a=154.05, b=156.95, cap="This is the lens. Wow!", tag="reveal"),
+    dict(t="talk", clip=C, a=158.15, b=161.80, cap="Rasanya lagi berat dari lens GM lah", tag="heavy"),
+    dict(t="talk", clip=D, a=69.40, b=73.40, cap="Kita try, 1, 2, 3!", tag="shutter"),
+    dict(t="talk", clip=D, a=76.40, b=79.30, cap="Not bad juga color dia. Focusing pun laju!", tag="afgood"),
+    dict(t="talk", clip=E, a=14.90, b=19.95, cap="Gambar yang aku tangkap tadi, aku tengok sharp", tag="v_sharp"),
+    dict(t="talk", clip=E, a=32.15, b=33.85, cap="Bokeh dia pun cantik", tag="v_bokeh"),
+    dict(t="talk", clip=E, a=34.55, b=38.15, cap="Cuma kekurangan, lens ni agak berat sikit lah", tag="v_heavy"),
+    dict(t="talk", clip=E, a=38.65, b=40.20, cap="Tapi aku rasa", tag="v_ok"),
+    dict(t="talk", clip=E, a=42.85, b=45.85, cap="hasil dia confirm memuaskan hati", tag="v_ok2"),
+    dict(t="talk", clip=F, a=10.45, b=16.35, cap="So far aku rasa berbaloi. Body dia sangat premium lah", tag="worth"),
+    dict(t="talk", clip=F, a=4.20, b=9.85, cap="Kalau korang berminat, aku share link dekat bawah", tag="cta"),
+]

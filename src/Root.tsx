@@ -1,16 +1,28 @@
 import {Composition} from 'remotion';
 import {Reel} from './Reel';
 import edl from './edl.json';
-import {UgreenReel, edl as ugreenEdl} from './ugreen/UgreenReel';
-import {TnwReel, edl as tnwEdl} from './tnw/TnwReel';
+import {makeUgreenReel} from './ugreen/UgreenReel';
+import {makeTnwReel} from './tnw/TnwReel';
+import ugreenJson from './ugreen/edl.json';
+import ugreen60Json from './ugreen/edl60.json';
+import tnwJson from './tnw/edl.json';
+import tnw60Json from './tnw/edl60.json';
+import {Viltrox60, edl as viltrox60Edl} from './viltrox60/Viltrox60';
 import {END_CARD} from './engine/edl';
 
 const common = {fps: 30, width: 1080, height: 1920} as const;
+const ugreen = makeUgreenReel(ugreenJson);
+const ugreen60 = makeUgreenReel(ugreen60Json);
+const tnw = makeTnwReel(tnwJson);
+const tnw60 = makeTnwReel(tnw60Json);
 
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="ViltroxReel" component={Reel} durationInFrames={edl.total + 45} {...common} />
-    <Composition id="UgreenReel" component={UgreenReel} durationInFrames={ugreenEdl.total + END_CARD} {...common} />
-    <Composition id="TnwReel" component={TnwReel} durationInFrames={tnwEdl.total + END_CARD} {...common} />
+    <Composition id="UgreenReel" component={ugreen.Comp} durationInFrames={ugreen.edl.total + END_CARD} {...common} />
+    <Composition id="TnwReel" component={tnw.Comp} durationInFrames={tnw.edl.total + END_CARD} {...common} />
+    <Composition id="Viltrox60" component={Viltrox60} durationInFrames={viltrox60Edl.total + END_CARD} {...common} />
+    <Composition id="Ugreen60" component={ugreen60.Comp} durationInFrames={ugreen60.edl.total + END_CARD} {...common} />
+    <Composition id="Tnw60" component={tnw60.Comp} durationInFrames={tnw60.edl.total + END_CARD} {...common} />
   </>
 );

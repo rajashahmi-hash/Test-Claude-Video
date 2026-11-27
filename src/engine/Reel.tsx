@@ -96,7 +96,7 @@ export const ReelBase: React.FC<ReelProps> = (p) => {
   }, [edl, N, p.musicByTag]);
 
   const flashes = [
-    ...(p.flashTags ?? []).map((t) => ({at: edl.seg(t).start, a: 0.35})),
+    ...(p.flashTags ?? []).filter(edl.has).map((t) => ({at: edl.seg(t).start, a: 0.35})),
     ...(p.extraFlashes ?? []).map((at) => ({at, a: 0.8})),
   ];
   let flash = 0;
