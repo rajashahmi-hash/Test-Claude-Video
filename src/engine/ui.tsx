@@ -133,13 +133,14 @@ export const HookTitle: React.FC<{
   to: number;
   lines: {text: string; at: number; size: number; color?: string}[];
   banner?: {text: string; at: number; color: string};
-}> = ({to, lines, banner}) => {
+  y?: number;
+}> = ({to, lines, banner, y = SAFE.top + 20}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
     <Appear from={0} to={to}>
       {() => (
-        <Center y={SAFE.top + 20}>
+        <Center y={y}>
           {lines.map((l, i) => {
             const p = spring({frame: f - l.at, fps, config: {damping: 11, stiffness: 260}});
             return (
@@ -174,7 +175,8 @@ export const HookTitle: React.FC<{
                     background: banner.color,
                     color: 'white',
                     fontWeight: 900,
-                    fontSize: 62,
+                    fontSize: 54,
+                    whiteSpace: 'nowrap',
                     padding: '8px 26px',
                     borderRadius: 14,
                     boxShadow: '0 12px 30px rgba(0,0,0,0.4)',

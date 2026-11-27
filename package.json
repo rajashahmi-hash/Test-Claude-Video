@@ -8,7 +8,8 @@
     "preview:ugreen": "remotion render UgreenReel out/ugreen_preview.mp4 --crf=24 --log=error",
     "preview:tnw": "remotion render TnwReel out/tnw_preview.mp4 --crf=24 --log=error",
     "render:ugreen": "remotion render UgreenReel out/ugreen_raw.mp4 --crf=16 --log=error",
-    "render:tnw": "remotion render TnwReel out/tnw_raw.mp4 --crf=16 --log=error"
+    "render:tnw": "remotion render TnwReel out/tnw_raw.mp4 --crf=16 --log=error",
+    "preview:rk": "remotion render RkReel out/rk_preview.mp4 --crf=24 --log=error"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",

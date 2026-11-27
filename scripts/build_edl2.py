@@ -63,7 +63,8 @@ def build(plan, tr):
             continue
         ws = [w for s in tr[p["clip"]] for w in s["words"] if w["s"] >= p["a"] - 0.05 and w["e"] <= p["b"] + 0.05]
         pieces, seg_start = [], cur
-        for s, e in speech_runs(p["clip"], p["a"], p["b"]):
+        runs = [[p["a"], p["b"]]] if p.get("raw") else speech_runs(p["clip"], p["a"], p["b"])
+        for s, e in runs:
             fs, fe = f(s), f(e)
             if fe - fs < 3:
                 continue
@@ -81,7 +82,11 @@ def build(plan, tr):
             return best["start"] if fr < best["src"] else best["start"] + best["dur"]
 
         cw = p["cap"].split()
-        if ws and len(ws) == len(cw):
+        if not cw:
+            ws = []
+        if not cw:
+            times = []
+        elif ws and len(ws) == len(cw):
             times = [(s2o(w["s"]), s2o(w["e"])) for w in ws]
         else:
             st = s2o(ws[0]["s"]) if ws else pieces[0]["start"]
