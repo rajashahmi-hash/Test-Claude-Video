@@ -12,6 +12,7 @@ export type Seg = {
   videoFrom?: number;
   from_?: number;
   speed?: number;
+  amb?: boolean;
 };
 export type EdlJson = {fps: number; total: number; segments: unknown[]};
 

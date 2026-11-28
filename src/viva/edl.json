@@ -1,0 +1,236 @@
+{
+ "fps": 30,
+ "total": 1033,
+ "segments": [
+  {
+   "kind": "broll",
+   "tag": "open",
+   "clip": "20261119_172004",
+   "from_": 0,
+   "dur": 45,
+   "speed": 1.0,
+   "start": 0,
+   "amb": false
+  },
+  {
+   "kind": "talk",
+   "tag": "hook",
+   "clip": "20261119_172145",
+   "pieces": [
+    {
+     "src": 0,
+     "dur": 38,
+     "start": 45
+    },
+    {
+     "src": 40,
+     "dur": 48,
+     "start": 83
+    }
+   ],
+   "start": 45,
+   "dur": 86,
+   "words": [
+    {
+     "w": "Jom",
+     "s": 45,
+     "e": 56
+    },
+    {
+     "w": "kita",
+     "s": 62,
+     "e": 70
+    },
+    {
+     "w": "tukar",
+     "s": 70,
+     "e": 92
+    },
+    {
+     "w": "bateri",
+     "s": 92,
+     "e": 114
+    },
+    {
+     "w": "Viva.",
+     "s": 114,
+     "e": 131
+    }
+   ],
+   "videoClip": "20261119_172004",
+   "videoFrom": 45
+  },
+  {
+   "kind": "broll",
+   "tag": "s1",
+   "clip": "20261119_172145",
+   "from_": 90,
+   "dur": 125,
+   "speed": 2.0,
+   "start": 131,
+   "amb": false
+  },
+  {
+   "kind": "broll",
+   "tag": "s2",
+   "clip": "20261119_172528",
+   "from_": 0,
+   "dur": 125,
+   "speed": 3.0,
+   "start": 256,
+   "amb": false
+  },
+  {
+   "kind": "talk",
+   "tag": "s3",
+   "clip": "20261119_172528",
+   "pieces": [
+    {
+     "src": 427,
+     "dur": 47,
+     "start": 381
+    },
+    {
+     "src": 480,
+     "dur": 60,
+     "start": 428
+    }
+   ],
+   "start": 381,
+   "dur": 107,
+   "words": [
+    {
+     "w": "Kita",
+     "s": 401,
+     "e": 416
+    },
+    {
+     "w": "masukkan",
+     "s": 416,
+     "e": 432
+    },
+    {
+     "w": "yang",
+     "s": 432,
+     "e": 440
+    },
+    {
+     "w": "merah",
+     "s": 440,
+     "e": 466
+    },
+    {
+     "w": "dulu.",
+     "s": 466,
+     "e": 482
+    }
+   ]
+  },
+  {
+   "kind": "broll",
+   "tag": "alpha",
+   "clip": "20261119_172603",
+   "from_": 129,
+   "dur": 87,
+   "speed": 1.0,
+   "start": 488,
+   "amb": false
+  },
+  {
+   "kind": "broll",
+   "tag": "s4",
+   "clip": "20261119_172629",
+   "from_": 0,
+   "dur": 119,
+   "speed": 4.0,
+   "start": 575,
+   "amb": false
+  },
+  {
+   "kind": "talk",
+   "tag": "done",
+   "clip": "20261119_172647",
+   "pieces": [
+    {
+     "src": 0,
+     "dur": 46,
+     "start": 694
+    },
+    {
+     "src": 50,
+     "dur": 20,
+     "start": 740
+    }
+   ],
+   "start": 694,
+   "dur": 66,
+   "words": [
+    {
+     "w": "Okay,",
+     "s": 694,
+     "e": 705
+    },
+    {
+     "w": "dah",
+     "s": 711,
+     "e": 716
+    },
+    {
+     "w": "siap.",
+     "s": 716,
+     "e": 728
+    },
+    {
+     "w": "Jom",
+     "s": 728,
+     "e": 737
+    },
+    {
+     "w": "kita",
+     "s": 740,
+     "e": 743
+    },
+    {
+     "w": "try",
+     "s": 743,
+     "e": 749
+    },
+    {
+     "w": "start!",
+     "s": 749,
+     "e": 758
+    }
+   ]
+  },
+  {
+   "kind": "broll",
+   "tag": "walk",
+   "clip": "20261119_172647",
+   "from_": 72,
+   "dur": 78,
+   "speed": 5.0,
+   "start": 760,
+   "amb": false
+  },
+  {
+   "kind": "broll",
+   "tag": "crank",
+   "clip": "20261119_172707",
+   "from_": 27,
+   "dur": 48,
+   "speed": 1.0,
+   "start": 838,
+   "amb": true
+  },
+  {
+   "kind": "broll",
+   "tag": "alive",
+   "clip": "20261119_172707",
+   "from_": 75,
+   "dur": 147,
+   "speed": 1.0,
+   "start": 886,
+   "amb": true
+  }
+ ]
+}

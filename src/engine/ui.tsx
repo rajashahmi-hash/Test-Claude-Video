@@ -316,13 +316,14 @@ export const Checklist: React.FC<{
   );
 };
 
-export const Stamp: React.FC<{from: number; to: number; text: string; sub?: React.ReactNode; color: string; size?: number}> = ({
+export const Stamp: React.FC<{from: number; to: number; text: string; sub?: React.ReactNode; color: string; size?: number; y?: number}> = ({
   from,
   to,
   text,
   sub,
   color,
   size = 120,
+  y = SAFE.top + 30,
 }) => {
   const {fps} = useVideoConfig();
   return (
@@ -331,7 +332,7 @@ export const Stamp: React.FC<{from: number; to: number; text: string; sub?: Reac
         const slam = spring({frame: local, fps, config: {damping: 9, stiffness: 320, mass: 0.7}});
         const shake = local < 8 ? Math.sin(local * 2.4) * (8 - local) * 1.6 : 0;
         return (
-          <Center y={SAFE.top + 30} style={{opacity: p}}>
+          <Center y={y} style={{opacity: p}}>
             <div
               style={{
                 transform: `translate(${shake}px, ${shake * 0.6}px) scale(${interpolate(slam, [0, 1], [2.6, 1])}) rotate(-6deg)`,

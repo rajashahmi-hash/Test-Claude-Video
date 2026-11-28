@@ -58,7 +58,7 @@ def build(plan, tr):
         if p["t"] == "broll":
             dur = f((p["b"] - p["a"]) / p["speed"])
             edl.append(dict(kind="broll", tag=p["tag"], clip=p["clip"], from_=f(p["a"]), dur=dur,
-                            speed=p["speed"], start=cur))
+                            speed=p["speed"], start=cur, amb=bool(p.get("amb"))))
             cur += dur
             continue
         ws = [w for s in tr[p["clip"]] for w in s["words"] if w["s"] >= p["a"] - 0.05 and w["e"] <= p["b"] + 0.05]

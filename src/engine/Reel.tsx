@@ -18,6 +18,8 @@ export type ReelProps = {
   /** music gain per segment tag (default: 0.15 talk, 0.85 broll) */
   musicByTag?: Record<string, number>;
   flashTags?: string[];
+  /** volume for b-roll segments that keep their original (ambient) sound */
+  ambVolume?: number;
   extraFlashes?: number[];
 };
 
@@ -135,6 +137,13 @@ export const ReelBase: React.FC<ReelProps> = (p) => {
           interpolate(fr, [N - 30, N], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
         }
       />
+      {edl.segs
+        .filter((s) => s.kind === 'broll' && s.amb)
+        .map((s) => (
+          <Sequence key={`amb${s.start}`} from={s.start} durationInFrames={s.dur}>
+            <Audio src={staticFile(`amb/${s.clip}.wav`)} trimBefore={s.from_} playbackRate={s.speed} volume={p.ambVolume ?? 0.9} />
+          </Sequence>
+        ))}
       {p.cues
         .filter((c) => c.at >= 0)
         .map((c, i) => (
