@@ -10,9 +10,9 @@ import {Check, Chip, GLASS, YELLOW} from '../engine/ui';
  */
 const BLUE = '#3FA9FF';
 const W = SAFE.right - SAFE.left;
-export const UGREEN_CAR_FRAMES = 740;
+export const UGREEN_CAR_FRAMES = 650;
 
-const S = {hook: 0, title: 75, ports: 165, fast: 270, safe: 375, cable: 465, proof: 555, cta: 645};
+const S = {hook: 0, title: 75, ports: 165, fast: 270, safe: 375, proof: 465, cta: 555};
 
 const ease = (f: number, a: number, b: number, from = 0, to = 1) =>
   interpolate(f, [a, b], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
@@ -265,45 +265,6 @@ const Safe: React.FC = () => {
   );
 };
 
-const Cable: React.FC = () => {
-  const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const draw = ease(f, 6, 50);
-  const stamp = spring({frame: f - 4, fps, config: {damping: 9, stiffness: 300, mass: 0.7}});
-  const L = 1800;
-  return (
-    <AbsoluteFill>
-      <div style={{position: 'absolute', top: SAFE.top + 20, left: SAFE.left, width: W, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <div style={{transform: `scale(${interpolate(stamp, [0, 1], [2.4, 1])}) rotate(-4deg)`, background: YELLOW, color: '#111', fontWeight: 900, fontSize: 92, padding: '6px 36px', borderRadius: 20, boxShadow: '0 16px 40px rgba(0,0,0,0.5)'}}>
-          FREE!
-        </div>
-        <T size={76} style={{marginTop: 24}}>
-          KABEL <span style={{color: BLUE}}>100W</span>
-        </T>
-        <T size={44} style={{marginTop: 8, opacity: ease(f, 14, 24)}}>
-          USB-C ke USB-C (1m)
-        </T>
-      </div>
-      <svg width={1080} height={900} viewBox="0 0 1080 900" style={{position: 'absolute', top: 640, left: 0}}>
-        <path
-          d="M150 650 C 150 300, 500 250, 540 420 S 900 640, 930 260"
-          stroke="#1b1f24"
-          strokeWidth={46}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={L}
-          strokeDashoffset={L * (1 - draw)}
-        />
-        <path d="M150 650 C 150 300, 500 250, 540 420 S 900 640, 930 260" stroke="rgba(255,255,255,0.12)" strokeWidth={10} fill="none" strokeDasharray={L} strokeDashoffset={L * (1 - draw)} />
-        {draw > 0.02 && <rect x={115} y={650} width={70} height={130} rx={16} fill="#2a3038" stroke={BLUE} strokeWidth={4} />}
-        {draw > 0.98 && <rect x={895} y={130} width={70} height={130} rx={16} fill="#2a3038" stroke={BLUE} strokeWidth={4} />}
-        {draw > 0.02 && <rect x={132} y={770} width={36} height={40} rx={6} fill="#cfd6de" />}
-        {draw > 0.98 && <rect x={912} y={90} width={36} height={40} rx={6} fill="#cfd6de" />}
-      </svg>
-    </AbsoluteFill>
-  );
-};
-
 const Proof: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -394,9 +355,6 @@ const cues: Cue[] = [
   {at: S.safe - 3, file: 'whoosh_a', vol: 0.4},
   {at: S.safe + 6, file: 'pop', vol: 0.3},
   {at: S.safe + 26, file: 'pop', vol: 0.3},
-  {at: S.cable - 2, file: 'impact', vol: 0.45},
-  {at: S.cable + 6, file: 'swoosh_down', vol: 0.3},
-  {at: S.cable + 50, file: 'k_select_002', vol: 0.35},
   {at: S.proof - 3, file: 'whoosh_long', vol: 0.4},
   {at: S.proof + 4, file: 'riser', vol: 0.2},
   {at: S.proof + 40, file: 'chaching', vol: 0.3},
@@ -409,7 +367,7 @@ const cues: Cue[] = [
 const Flash: React.FC = () => {
   const f = useCurrentFrame();
   let op = 0;
-  for (const m of [8, S.title, S.ports, S.fast, S.safe, S.cable, S.proof, S.cta]) {
+  for (const m of [8, S.title, S.ports, S.fast, S.safe, S.proof, S.cta]) {
     const d = f - m;
     if (d >= 0 && d < 8) op = Math.max(op, (m === 8 ? 0.6 : 0.3) * (1 - d / 8));
   }
@@ -422,8 +380,7 @@ export const UgreenCar: React.FC = () => {
     [S.title, S.ports, Title],
     [S.ports, S.fast, Ports],
     [S.fast, S.safe, Fast],
-    [S.safe, S.cable, Safe],
-    [S.cable, S.proof, Cable],
+    [S.safe, S.proof, Safe],
     [S.proof, S.cta, Proof],
     [S.cta, UGREEN_CAR_FRAMES, Cta],
   ];
