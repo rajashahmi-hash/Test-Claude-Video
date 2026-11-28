@@ -16,6 +16,7 @@ import vivaJson from './viva/edl.json';
 import {makeDdpaiReel} from './ddpai/DdpaiReel';
 import ddpaiJson from './ddpai/edl.json';
 import {UgreenCar, UGREEN_CAR_FRAMES} from './ugreencar/UgreenCar';
+import {Cover, COVERS} from './covers/Covers';
 import {END_CARD} from './engine/edl';
 
 const common = {fps: 30, width: 1080, height: 1920} as const;
@@ -41,5 +42,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="VivaReel" component={viva.Comp} durationInFrames={viva.edl.total + END_CARD} {...common} />
     <Composition id="DdpaiReel" component={ddpai.Comp} durationInFrames={ddpai.edl.total + END_CARD} {...common} />
     <Composition id="UgreenCar" component={UgreenCar} durationInFrames={UGREEN_CAR_FRAMES} {...common} />
+    {Object.entries(COVERS).map(([id, props]) => (
+      <Composition key={id} id={`Cover-${id}`} component={Cover} defaultProps={props} durationInFrames={1} {...common} />
+    ))}
   </>
 );
