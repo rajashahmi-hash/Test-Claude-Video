@@ -10,6 +10,7 @@ import tnw60Json from './tnw/edl60.json';
 import {Viltrox60, edl as viltrox60Edl} from './viltrox60/Viltrox60';
 import {makeRkReel} from './rk/RkReel';
 import rkJson from './rk/edl.json';
+import rk60Json from './rk/edl60.json';
 import {END_CARD} from './engine/edl';
 
 const common = {fps: 30, width: 1080, height: 1920} as const;
@@ -18,6 +19,7 @@ const ugreen60 = makeUgreenReel(ugreen60Json);
 const tnw = makeTnwReel(tnwJson);
 const tnw60 = makeTnwReel(tnw60Json);
 const rk = makeRkReel(rkJson);
+const rk60 = makeRkReel(rk60Json);
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -28,5 +30,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ugreen60" component={ugreen60.Comp} durationInFrames={ugreen60.edl.total + END_CARD} {...common} />
     <Composition id="Tnw60" component={tnw60.Comp} durationInFrames={tnw60.edl.total + END_CARD} {...common} />
     <Composition id="RkReel" component={rk.Comp} durationInFrames={rk.edl.total + END_CARD} {...common} />
+    <Composition id="Rk60" component={rk60.Comp} durationInFrames={rk60.edl.total + END_CARD} {...common} />
   </>
 );
