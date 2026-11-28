@@ -21,11 +21,17 @@ export type ReelProps = {
   /** volume for b-roll segments that keep their original (ambient) sound */
   ambVolume?: number;
   extraFlashes?: number[];
+  /** clips shot in landscape (shown as a 16:9 panel over a blurred fill) */
+  landscape?: string[];
 };
 
 const GRADE = 'contrast(1.07) saturate(1.12) brightness(1.03)';
 const footage = (c: string) => staticFile(`footage/${c}.mp4`);
 const voice = (c: string) => staticFile(`voice/${c}.wav`);
+
+/** Clips recorded in landscape (e.g. dashcam) are shown as a 16:9 panel over a blurred fill. */
+const LANDSCAPE = new Set<string>();
+export const PANEL_Y = 656;
 
 const Shot: React.FC<{clip: string; trim: number; dur: number; zoom: number; rate?: number}> = ({
   clip,
@@ -36,6 +42,40 @@ const Shot: React.FC<{clip: string; trim: number; dur: number; zoom: number; rat
 }) => {
   const f = useCurrentFrame();
   const push = interpolate(f, [0, dur], [0, 0.025], {extrapolateRight: 'clamp'});
+  if (LANDSCAPE.has(clip)) {
+    return (
+      <AbsoluteFill>
+        <AbsoluteFill style={{transform: 'scale(1.25)'}}>
+          <OffthreadVideo
+            src={footage(clip)}
+            trimBefore={trim}
+            playbackRate={rate}
+            muted
+            style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(0.45) saturate(1.2)'}}
+          />
+        </AbsoluteFill>
+        <div
+          style={{
+            position: 'absolute',
+            top: PANEL_Y,
+            left: 0,
+            width: 1080,
+            height: 608,
+            overflow: 'hidden',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.6)',
+          }}
+        >
+          <OffthreadVideo
+            src={footage(clip)}
+            trimBefore={trim}
+            playbackRate={rate}
+            muted
+            style={{width: '100%', height: '100%', objectFit: 'cover', filter: GRADE, transform: `scale(${1 + push})`}}
+          />
+        </div>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{transform: `scale(${zoom + push})`, transformOrigin: '50% 62%'}}>
       <OffthreadVideo
@@ -52,6 +92,7 @@ const Shot: React.FC<{clip: string; trim: number; dur: number; zoom: number; rat
 export const ReelBase: React.FC<ReelProps> = (p) => {
   const {edl} = p;
   const f = useCurrentFrame();
+  for (const c of p.landscape ?? []) LANDSCAPE.add(c);
   const N = edl.total + END_CARD;
 
   const video: React.ReactNode[] = [];
