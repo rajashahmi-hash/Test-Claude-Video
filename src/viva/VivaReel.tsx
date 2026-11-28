@@ -134,13 +134,13 @@ export const makeVivaReel = (json: EdlJson) => {
       edl={edl}
       overlays={<Overlays />}
       cues={c}
-      music="music/bgm.mp3"
+      music="music/bgm_viva.mp3"
       accent={ACCENT}
       endShot={{clip: '20261119_172707', from: 225}}
       hideCaptions={['hook']}
       captionY={{s3: 1300, done: 1300}}
       // music carries the silent montage; drops away during the crank so the engine is heard
-      musicByTag={{open: 0.7, s1: 0.8, s2: 0.8, alpha: 0.6, s4: 0.8, walk: 0.55, crank: 0.05, alive: 0.45}}
+      musicByTag={{hook: 0.12, s3: 0.1, done: 0.1, open: 0.75, s1: 0.85, s2: 0.85, alpha: 0.7, s4: 0.85, walk: 0.6, crank: 0.04, alive: 0.4}}
       ambVolume={1}
       flashTags={['s1', 's2', 's3', 's4']}
       extraFlashes={[catchAt]}
