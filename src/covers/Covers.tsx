@@ -117,6 +117,28 @@ export const COVERS: Record<string, CoverProps> = {
     ],
     banner: {t: 'SIAP 7 MINIT!', color: RED},
   },
+  powerbank: {
+    bg: 'img',
+    img: 'powerbank.jpg',
+    y: 300,
+    chip: {t: 'UGREEN 200W POWER BANK', color: '#3BD671'},
+    lines: [
+      {t: 'POWER BANK', size: 128},
+      {t: 'CAS LAPTOP?!', size: 118, color: Y},
+    ],
+    banner: {t: 'DAH PAKAI 2 TAHUN', color: RED},
+  },
+  charger: {
+    bg: 'img',
+    img: 'charger.jpg',
+    y: 300,
+    chip: {t: 'UGREEN 100W CHARGER', color: '#3BD671'},
+    lines: [
+      {t: 'CHARGER TAHAN', size: 110},
+      {t: '2 TAHUN?!', size: 176, color: Y},
+    ],
+    banner: {t: '4 DEVICE SERENTAK', color: RED},
+  },
   ddpai: {
     bg: 'split',
     y: 300,

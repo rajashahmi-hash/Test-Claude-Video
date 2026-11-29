@@ -12,7 +12,9 @@
     "preview:rk": "remotion render RkReel out/rk_preview.mp4 --crf=24 --log=error",
     "preview:viva": "remotion render VivaReel out/viva_preview.mp4 --crf=24 --log=error",
     "preview:ddpai": "remotion render DdpaiReel out/ddpai_preview.mp4 --crf=24 --log=error",
-    "preview:ugreencar": "remotion render UgreenCar out/ugreencar_preview.mp4 --crf=24 --log=error"
+    "preview:ugreencar": "remotion render UgreenCar out/ugreencar_preview.mp4 --crf=24 --log=error",
+    "preview:powerbank": "remotion render PowerbankReel out/powerbank_preview.mp4 --crf=24 --log=error",
+    "preview:charger": "remotion render ChargerReel out/charger_preview.mp4 --crf=24 --log=error"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",
