@@ -139,6 +139,17 @@ export const COVERS: Record<string, CoverProps> = {
     ],
     banner: {t: '4 DEVICE SERENTAK', color: RED},
   },
+  chair: {
+    bg: 'img',
+    img: 'chair.jpg',
+    y: 1030,
+    chip: {t: 'KERUSI ERGONOMIK', color: '#FF8A3D'},
+    lines: [
+      {t: 'BADAN 100KG,', size: 120},
+      {t: 'SELESA KE?', size: 150, color: Y},
+    ],
+    banner: {t: 'BAWAH RM300!', color: RED},
+  },
   ddpai: {
     bg: 'split',
     y: 300,

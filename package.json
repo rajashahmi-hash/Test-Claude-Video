@@ -14,7 +14,8 @@
     "preview:ddpai": "remotion render DdpaiReel out/ddpai_preview.mp4 --crf=24 --log=error",
     "preview:ugreencar": "remotion render UgreenCar out/ugreencar_preview.mp4 --crf=24 --log=error",
     "preview:powerbank": "remotion render PowerbankReel out/powerbank_preview.mp4 --crf=24 --log=error",
-    "preview:charger": "remotion render ChargerReel out/charger_preview.mp4 --crf=24 --log=error"
+    "preview:charger": "remotion render ChargerReel out/charger_preview.mp4 --crf=24 --log=error",
+    "preview:chair": "remotion render ChairReel out/chair_preview.mp4 --crf=24 --log=error"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",
