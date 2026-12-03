@@ -1,0 +1,21 @@
+# Python packages used by the pipeline, pinned to the versions that produced the
+# existing transcripts and videos (read with `pip show` on the machine that ran them).
+# Python 3.13.18. System tools (not pip): ffmpeg/ffprobe 6.1.1, Node 22 (see package.json).
+
+# pipeline/ingest.sh
+gdown==6.5.2
+
+# pipeline/transcribe.py  (ctranslate2 and av are installed by faster-whisper; pinned for reproducibility)
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+av==19.0.2
+
+# pipeline/transcribe.py, scripts/build_edl2.py, scripts/make_sfx.py
+numpy==2.5.5
+
+# scripts/face_track.py — must stay below 5.x: OpenCV 5 removed cv2.CascadeClassifier
+opencv-python-headless==4.14.0.94
+
+# Not needed by the pipeline; used once each for one-off assets (listed for completeness):
+#   pillow-heif==1.9.0   HEIC photo -> public/images/rk_photo.jpg
+#   scipy==1.18.1        product cut-out -> public/images/ugreen_car_charger.png
