@@ -48,7 +48,9 @@
   "layout": {
     "captionY": 282,
     "keepOut": [
-      {"label": "bag, gear and hands", "x": 0, "y": 520, "w": 1080, "h": 1400}
+      {"label": "bag, gear and hands", "x": 0, "y": 520, "w": 1080, "h": 1400,
+       "segments": ["pack", "fits", "open", "part", "pocket", "gear", "sling", "zip", "travel", "pbank", "cta"]},
+      {"label": "hook: bag, camera, strap, iPad (measured on tripod shot, bag strap top y≈712)", "x": 0, "y": 700, "w": 1080, "h": 1220, "segments": ["hook"]}
     ]
   },
   "audio": {
@@ -83,7 +85,7 @@
        {"at": "word:hook:ipad", "text": "iPAD"},
        {"at": "word:hook:charger", "text": "CHARGER"}
      ]},
-    {"kind": "slam", "id": "hook-promise", "from": "word:hook:muat", "to": "end:hook", "text": "1 BEG JE?!", "y": 1150, "size": 150, "color": "$yellow"},
+    {"kind": "slam", "id": "hook-promise", "from": "word:hook:muat", "to": "end:hook", "text": "1 BEG JE?!", "y": 490, "size": 130, "color": "$yellow"},
     {"kind": "speedBadge", "segment": "pack"},
     {"kind": "stamp", "id": "fits", "from": {"at": "start:fits", "offset": 2}, "to": "end:fits", "text": "MUAT! ✓", "size": 140, "color": "$green",
      "sfx": [{"file": "impact_soft", "vol": 0.34}, {"file": "k_confirmation_002", "vol": 0.32, "offset": 2}]},
