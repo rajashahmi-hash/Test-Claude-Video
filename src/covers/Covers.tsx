@@ -150,6 +150,28 @@ export const COVERS: Record<string, CoverProps> = {
     ],
     banner: {t: 'BAWAH RM300!', color: RED},
   },
+  bag: {
+    bg: 'img',
+    img: 'bag.jpg',
+    y: 290,
+    chip: {t: 'ULANZI BC08 SLING BAG', color: '#4FC3FF'},
+    lines: [
+      {t: 'SEMUA NI', size: 130},
+      {t: 'MUAT 1 BEG?!', size: 128, color: Y},
+    ],
+    banner: {t: 'KAMERA • LENS • iPAD', color: RED},
+  },
+  drill: {
+    bg: 'img',
+    img: 'drill.jpg',
+    y: 280,
+    chip: {t: 'CORDLESS DRILL SET', color: '#FFB020'},
+    lines: [
+      {t: 'SET DRILL', size: 136},
+      {t: 'BAWAH RM90?!', size: 124, color: Y},
+    ],
+    banner: {t: 'SIAP 2 BATERI', color: RED},
+  },
   ddpai: {
     bg: 'split',
     y: 300,

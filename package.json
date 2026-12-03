@@ -15,7 +15,9 @@
     "preview:ugreencar": "remotion render UgreenCar out/ugreencar_preview.mp4 --crf=24 --log=error",
     "preview:powerbank": "remotion render PowerbankReel out/powerbank_preview.mp4 --crf=24 --log=error",
     "preview:charger": "remotion render ChargerReel out/charger_preview.mp4 --crf=24 --log=error",
-    "preview:chair": "remotion render ChairReel out/chair_preview.mp4 --crf=24 --log=error"
+    "preview:chair": "remotion render ChairReel out/chair_preview.mp4 --crf=24 --log=error",
+    "preview:bag": "remotion render BagReel out/bag_preview.mp4 --crf=24 --log=error",
+    "preview:drill": "remotion render DrillReel out/drill_preview.mp4 --crf=24 --log=error"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",
