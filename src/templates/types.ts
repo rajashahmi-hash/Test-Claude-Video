@@ -52,7 +52,7 @@ export type ProductConfig = {
   edl?: string;
   clips: Record<string, string>;
   segments: ProductSegment[];
-  style: {accent: string; grade?: string; captionMaxChars?: number};
+  style: {accent: string; grade?: string; captionMaxChars?: number; subtitleTiming?: 'legacy' | 'aligned'};
   layout: {captionY: number; keepOut?: {label?: string; x: number; y: number; w: number; h: number; segments?: string[]}[]};
   audio: {music: string; musicDefault?: number; musicBySegment?: Record<string, number>; ambVolume?: number};
   edit: {

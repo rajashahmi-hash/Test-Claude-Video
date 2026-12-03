@@ -61,6 +61,32 @@ If the cut changes, they follow.
 
 Words come from `segment.caption`, timed against the transcript.
 
+## Subtitle timing (`style.subtitleTiming`)
+| Value | Behaviour |
+|---|---|
+| `"legacy"` (default) | Exactly the timing every existing product uses (`scripts/build_edl2.py`). If the corrected caption has the same word count as Whisper, word *i* takes Whisper word *i*'s time; otherwise the whole segment is spread by word length. That drifts when the caption omits spoken words. |
+| `"aligned"` | `scripts/word_align.py`. A sequence alignment (longest common subsequence on lowercase, punctuation-free words) matches each caption word to Whisper words. See the details below. |
+
+How `"aligned"` works:
+- **Order and reuse.** Word order is preserved, each Whisper timestamp is used once, and a repeated word can't jump to an unrelated occurrence.
+- **Split compounds.** Whisper's split tokens such as `X` + `-T3` are re-joined.
+- **Status of each word:**
+
+  | Status | Timing |
+  |---|---|
+  | `MATCHED` | The real Whisper start and end |
+  | `AMBIGUOUS` | A real Whisper time, but another occurrence fits equally well. Check it. |
+  | `ESTIMATED` | Placed only inside the gap between its matched neighbours: over the speech it replaces (e.g. `berbalu` → `berbaloi`), or in a pause |
+  | `MANUAL_REVIEW` | Not enough room, or its speech was removed by the pause cut. Shown as a build warning. |
+
+- **Neighbours never move.** Matched words are never shifted to make room for estimates, and caption text is never changed.
+- **Report.** Every build writes `products/<id>/alignment_report.md`, with Whisper words, subtitle words, status, source and output times, and the legacy timing for comparison.
+
+Graphics anchored to words (`"word:<tag>:<prefix>"`) follow the corrected word times.
+Switching a product to `"aligned"` can therefore move those graphics, and their SFX, to the moment the word is actually spoken.
+
+Tests: `python3 -m unittest discover -s scripts/tests`
+
 ## Graphic kinds
 | kind | Component | Default SFX |
 |---|---|---|

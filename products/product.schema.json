@@ -135,7 +135,8 @@
       "properties": {
         "accent": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
         "grade": {"type": "string", "description": "CSS filter used as the colour grade."},
-        "captionMaxChars": {"type": "integer", "minimum": 8}
+        "captionMaxChars": {"type": "integer", "minimum": 8},
+        "subtitleTiming": {"enum": ["legacy", "aligned"], "default": "legacy", "description": "legacy: build_edl2 timing (index match when word counts agree, otherwise proportional). aligned: scripts/word_align.py sequence alignment against Whisper word timestamps; writes alignment_report.md."}
       }
     },
     "layout": {

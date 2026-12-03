@@ -43,7 +43,8 @@
   "style": {
     "accent": "#4FC3FF",
     "grade": "contrast(1.06) saturate(1.03) brightness(1.05)",
-    "captionMaxChars": 15
+    "captionMaxChars": 15,
+    "subtitleTiming": "aligned"
   },
   "layout": {
     "captionY": 282,
