@@ -5,11 +5,12 @@ import {Edl, SAFE, Word} from './edl';
 type Page = {words: Word[]; start: number; end: number; y: number};
 const KEY = /^(RM\d+|UGREEN|TNW|FREE|NOISE|CLEAR|DELAY|BASS|PADU|KECIL|POKET|BAJET|PREMIUM|DUA|IPHONE|LIGHTNING|TYPE|BERBALOI|BAG|CASING|LINK|PRODUK)/;
 
-export const Captions: React.FC<{edl: Edl; accent: string; yByTag: Record<string, number>; hidden: Set<string>}> = ({
+export const Captions: React.FC<{edl: Edl; accent: string; yByTag: Record<string, number>; hidden: Set<string>; maxChars?: number}> = ({
   edl,
   accent,
   yByTag,
   hidden,
+  maxChars = 20,
 }) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -25,7 +26,7 @@ export const Captions: React.FC<{edl: Edl; accent: string; yByTag: Record<string
       };
       for (const w of s.words!) {
         const chars = cur.reduce((a, x) => a + x.w.length + 1, 0);
-        if (cur.length >= 4 || chars + w.w.length > 20) flush();
+        if (cur.length >= 4 || chars + w.w.length > maxChars) flush();
         cur.push(w);
         if (/[.,?!]$/.test(w.w) && cur.length >= 2) flush();
       }
@@ -36,7 +37,7 @@ export const Captions: React.FC<{edl: Edl; accent: string; yByTag: Record<string
       out[i].end = n ? Math.min(n.start, out[i].end + 12) : out[i].end + 12;
     }
     return out;
-  }, [edl, yByTag, hidden]);
+  }, [edl, yByTag, hidden, maxChars]);
 
   const page = pages.find((p) => f >= p.start && f < p.end);
   if (!page) return null;

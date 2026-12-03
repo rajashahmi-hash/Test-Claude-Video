@@ -253,3 +253,22 @@ def swoosh_down(d=0.5):
 
 
 write("swoosh_down", swoosh_down())
+
+
+# ---------- ZIPPER (fast teeth clicks through a filtered noise bed) ----------
+def zipper(d=0.75):
+    tt = t(d)
+    x = np.zeros(len(tt))
+    rate = np.linspace(55, 95, len(tt))          # teeth per second, speeding up
+    phase = np.cumsum(rate) / SR
+    ticks = np.where(np.diff(np.floor(phase), prepend=0) > 0)[0]
+    for i in ticks:
+        n = int(0.004 * SR)
+        x[i:i + n] += rng.standard_normal(min(n, len(x) - i)) * np.exp(-np.arange(min(n, len(x) - i)) / SR * 900)
+    bed = biquad_bp(rng.standard_normal(len(tt)), 3500, 1.5) * 0.25
+    env = np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 0.6
+    s = biquad_bp(x, 2600, 1.2) + bed
+    return reverb(pan(s * env, np.linspace(-0.5, 0.5, len(s))), 0.12, 0.4)
+
+
+write("zipper", zipper())

@@ -22,6 +22,7 @@ import {ChargerReel, CHARGER_FRAMES} from './charger/ChargerReel';
 import {ChairReel, CHAIR_FRAMES} from './chair/ChairReel';
 import {BagReel, BAG_FRAMES} from './bag/BagReel';
 import {DrillReel, DRILL_FRAMES} from './drill/DrillReel';
+import {BagV2, BAGV2_FRAMES} from './bag2/BagV2';
 import {END_CARD} from './engine/edl';
 
 const common = {fps: 30, width: 1080, height: 1920} as const;
@@ -52,6 +53,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ChairReel" component={ChairReel} durationInFrames={CHAIR_FRAMES} {...common} />
     <Composition id="BagReel" component={BagReel} durationInFrames={BAG_FRAMES} {...common} />
     <Composition id="DrillReel" component={DrillReel} durationInFrames={DRILL_FRAMES} {...common} />
+    <Composition id="BagV2" component={BagV2} durationInFrames={BAGV2_FRAMES} {...common} />
     {Object.entries(COVERS).map(([id, props]) => (
       <Composition key={id} id={`Cover-${id}`} component={Cover} defaultProps={props} durationInFrames={1} {...common} />
     ))}

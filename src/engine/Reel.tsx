@@ -23,9 +23,16 @@ export type ReelProps = {
   extraFlashes?: number[];
   /** clips shot in landscape (shown as a 16:9 panel over a blurred fill) */
   landscape?: string[];
+  /** max characters per subtitle page (lower = always one line) */
+  captionMaxChars?: number;
+  /** CSS filter used as the colour grade */
+  grade?: string;
+  /** focused zoom-ins: scale toward (ox, oy) between frames at..to (eased in/out) */
+  zooms?: {at: number; to: number; scale: number; ox: number; oy: number}[];
 };
 
-const GRADE = 'contrast(1.07) saturate(1.12) brightness(1.03)';
+const DEFAULT_GRADE = 'contrast(1.07) saturate(1.12) brightness(1.03)';
+let GRADE = DEFAULT_GRADE;
 const footage = (c: string) => staticFile(`footage/${c}.mp4`);
 const voice = (c: string) => staticFile(`voice/${c}.wav`);
 
@@ -93,6 +100,18 @@ export const ReelBase: React.FC<ReelProps> = (p) => {
   const {edl} = p;
   const f = useCurrentFrame();
   for (const c of p.landscape ?? []) LANDSCAPE.add(c);
+  GRADE = p.grade ?? DEFAULT_GRADE;
+  let zScale = 1;
+  let zOrigin = '50% 50%';
+  for (const z of p.zooms ?? []) {
+    if (f < z.at || f >= z.to) continue;
+    const k = Math.min(
+      interpolate(f, [z.at, z.at + 10], [0, 1], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)}),
+      interpolate(f, [z.to - 10, z.to], [1, 0], {extrapolateLeft: 'clamp', easing: Easing.inOut(Easing.cubic)}),
+    );
+    zScale = 1 + (z.scale - 1) * k;
+    zOrigin = `${z.ox}px ${z.oy}px`;
+  }
   const N = edl.total + END_CARD;
 
   const video: React.ReactNode[] = [];
@@ -150,7 +169,7 @@ export const ReelBase: React.FC<ReelProps> = (p) => {
 
   return (
     <AbsoluteFill style={{backgroundColor: 'black', fontFamily: 'Poppins'}}>
-      {video}
+      <AbsoluteFill style={{transform: `scale(${zScale})`, transformOrigin: zOrigin}}>{video}</AbsoluteFill>
       <AbsoluteFill
         style={{
           background:
@@ -159,7 +178,7 @@ export const ReelBase: React.FC<ReelProps> = (p) => {
         }}
       />
       {p.overlays}
-      <Captions edl={edl} accent={p.accent} yByTag={p.captionY ?? {}} hidden={new Set(p.hideCaptions ?? [])} />
+      <Captions edl={edl} accent={p.accent} yByTag={p.captionY ?? {}} hidden={new Set(p.hideCaptions ?? [])} maxChars={p.captionMaxChars} />
       <AbsoluteFill style={{background: 'white', opacity: flash}} />
       {edl.segs
         .filter((s) => s.kind === 'talk')
