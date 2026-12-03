@@ -24,6 +24,7 @@ import {BagReel, BAG_FRAMES} from './bag/BagReel';
 import {DrillReel, DRILL_FRAMES} from './drill/DrillReel';
 import {BagV2, BAGV2_FRAMES} from './bag2/BagV2';
 import {END_CARD} from './engine/edl';
+import {PRODUCTS} from './templates/registry';
 
 const common = {fps: 30, width: 1080, height: 1920} as const;
 const ugreen = makeUgreenReel(ugreenJson);
@@ -54,6 +55,13 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BagReel" component={BagReel} durationInFrames={BAG_FRAMES} {...common} />
     <Composition id="DrillReel" component={DrillReel} durationInFrames={DRILL_FRAMES} {...common} />
     <Composition id="BagV2" component={BagV2} durationInFrames={BAGV2_FRAMES} {...common} />
+    {/* Config-driven products (products/<id>/product.json), registered automatically. */}
+    {PRODUCTS.map((p) => (
+      <Composition key={p.id} id={`Product-${p.id}`} component={p.Comp} durationInFrames={p.frames} {...common} />
+    ))}
+    {PRODUCTS.map((p) => (
+      <Composition key={`c-${p.id}`} id={`ProductCover-${p.id}`} component={p.CoverComp} durationInFrames={1} {...common} />
+    ))}
     {Object.entries(COVERS).map(([id, props]) => (
       <Composition key={id} id={`Cover-${id}`} component={Cover} defaultProps={props} durationInFrames={1} {...common} />
     ))}

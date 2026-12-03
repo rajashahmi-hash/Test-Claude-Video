@@ -1,0 +1,898 @@
+{
+ "fps": 30,
+ "total": 1663,
+ "segments": [
+  {
+   "kind": "talk",
+   "tag": "hook",
+   "clip": "20261203_204131",
+   "pieces": [
+    {
+     "src": 68,
+     "dur": 33,
+     "start": 0
+    },
+    {
+     "src": 126,
+     "dur": 37,
+     "start": 33
+    },
+    {
+     "src": 191,
+     "dur": 59,
+     "start": 70
+    },
+    {
+     "src": 255,
+     "dur": 60,
+     "start": 129
+    },
+    {
+     "src": 328,
+     "dur": 38,
+     "start": 189
+    }
+   ],
+   "start": 0,
+   "dur": 227,
+   "words": [
+    {
+     "w": "Guys,",
+     "s": 2,
+     "e": 20
+    },
+    {
+     "w": "kamera,",
+     "s": 33,
+     "e": 56
+    },
+    {
+     "w": "lens,",
+     "s": 89,
+     "e": 112
+    },
+    {
+     "w": "bateri",
+     "s": 131,
+     "e": 146
+    },
+    {
+     "w": "dan",
+     "s": 146,
+     "e": 151
+    },
+    {
+     "w": "iPad",
+     "s": 151,
+     "e": 163
+    },
+    {
+     "w": "dan",
+     "s": 163,
+     "e": 172
+    },
+    {
+     "w": "charger.",
+     "s": 172,
+     "e": 182
+    },
+    {
+     "w": "Muat",
+     "s": 189,
+     "e": 196
+    },
+    {
+     "w": "dalam",
+     "s": 196,
+     "e": 202
+    },
+    {
+     "w": "satu",
+     "s": 202,
+     "e": 212
+    },
+    {
+     "w": "beg",
+     "s": 212,
+     "e": 219
+    },
+    {
+     "w": "je.",
+     "s": 219,
+     "e": 223
+    }
+   ],
+   "narration": "Guys, kamera, lens, bateri dan iPad dan charger. Muat dalam satu beg je."
+  },
+  {
+   "kind": "broll",
+   "tag": "pack",
+   "clip": "20261203_204154",
+   "from_": 90,
+   "dur": 142,
+   "speed": 3.5,
+   "start": 227,
+   "amb": false
+  },
+  {
+   "kind": "talk",
+   "tag": "fits",
+   "clip": "20261203_204154",
+   "pieces": [
+    {
+     "src": 604,
+     "dur": 88,
+     "start": 369
+    }
+   ],
+   "start": 369,
+   "dur": 88,
+   "words": [
+    {
+     "w": "Okay,",
+     "s": 371,
+     "e": 394
+    },
+    {
+     "w": "nampaknya",
+     "s": 408,
+     "e": 422
+    },
+    {
+     "w": "muat",
+     "s": 422,
+     "e": 431
+    },
+    {
+     "w": "untuk",
+     "s": 431,
+     "e": 438
+    },
+    {
+     "w": "satu",
+     "s": 438,
+     "e": 445
+    },
+    {
+     "w": "beg.",
+     "s": 445,
+     "e": 454
+    }
+   ],
+   "narration": "Okay, nampaknya muat untuk satu beg."
+  },
+  {
+   "kind": "talk",
+   "tag": "open",
+   "clip": "20261203_204226",
+   "pieces": [
+    {
+     "src": 22,
+     "dur": 39,
+     "start": 457
+    },
+    {
+     "src": 73,
+     "dur": 79,
+     "start": 496
+    }
+   ],
+   "start": 457,
+   "dur": 118,
+   "words": [
+    {
+     "w": "Nak",
+     "s": 458,
+     "e": 461
+    },
+    {
+     "w": "buka",
+     "s": 461,
+     "e": 470
+    },
+    {
+     "w": "beg",
+     "s": 470,
+     "e": 478
+    },
+    {
+     "w": "ni,",
+     "s": 478,
+     "e": 484
+    },
+    {
+     "w": "dia",
+     "s": 496,
+     "e": 518
+    },
+    {
+     "w": "cuma",
+     "s": 518,
+     "e": 527
+    },
+    {
+     "w": "perlu",
+     "s": 527,
+     "e": 538
+    },
+    {
+     "w": "macam",
+     "s": 538,
+     "e": 559
+    },
+    {
+     "w": "ni",
+     "s": 559,
+     "e": 563
+    },
+    {
+     "w": "sahaja.",
+     "s": 563,
+     "e": 574
+    }
+   ],
+   "narration": "nak buka beg ni, dia cuma perlu macam ni sahaja."
+  },
+  {
+   "kind": "talk",
+   "tag": "part",
+   "clip": "20261203_204226",
+   "pieces": [
+    {
+     "src": 279,
+     "dur": 87,
+     "start": 575
+    },
+    {
+     "src": 372,
+     "dur": 56,
+     "start": 662
+    }
+   ],
+   "start": 575,
+   "dur": 143,
+   "words": [
+    {
+     "w": "So",
+     "s": 575,
+     "e": 582
+    },
+    {
+     "w": "ada",
+     "s": 582,
+     "e": 592
+    },
+    {
+     "w": "partition",
+     "s": 592,
+     "e": 612
+    },
+    {
+     "w": "dekat",
+     "s": 612,
+     "e": 625
+    },
+    {
+     "w": "dalam",
+     "s": 625,
+     "e": 638
+    },
+    {
+     "w": "ni",
+     "s": 638,
+     "e": 646
+    },
+    {
+     "w": "yang",
+     "s": 646,
+     "e": 657
+    },
+    {
+     "w": "korang",
+     "s": 657,
+     "e": 672
+    },
+    {
+     "w": "boleh",
+     "s": 672,
+     "e": 685
+    },
+    {
+     "w": "pilih",
+     "s": 685,
+     "e": 698
+    },
+    {
+     "w": "dan",
+     "s": 698,
+     "e": 707
+    },
+    {
+     "w": "set.",
+     "s": 707,
+     "e": 717
+    }
+   ],
+   "narration": "So, ada partition dekat dalam ni yang korang boleh pilih dan korang boleh set lah dekat dalam ni."
+  },
+  {
+   "kind": "talk",
+   "tag": "pocket",
+   "clip": "20261203_204226",
+   "pieces": [
+    {
+     "src": 446,
+     "dur": 96,
+     "start": 718
+    }
+   ],
+   "start": 718,
+   "dur": 96,
+   "words": [
+    {
+     "w": "Ada",
+     "s": 718,
+     "e": 725
+    },
+    {
+     "w": "juga",
+     "s": 725,
+     "e": 734
+    },
+    {
+     "w": "pocket",
+     "s": 734,
+     "e": 745
+    },
+    {
+     "w": "dekat",
+     "s": 745,
+     "e": 755
+    },
+    {
+     "w": "sini",
+     "s": 755,
+     "e": 764
+    },
+    {
+     "w": "yang",
+     "s": 764,
+     "e": 772
+    },
+    {
+     "w": "kita",
+     "s": 772,
+     "e": 781
+    },
+    {
+     "w": "boleh",
+     "s": 781,
+     "e": 791
+    },
+    {
+     "w": "letak",
+     "s": 791,
+     "e": 801
+    },
+    {
+     "w": "barang.",
+     "s": 801,
+     "e": 812
+    }
+   ],
+   "narration": "So, ada juga pocket dekat sini yang kita boleh letak barang."
+  },
+  {
+   "kind": "talk",
+   "tag": "gear",
+   "clip": "20261203_204302",
+   "pieces": [
+    {
+     "src": 88,
+     "dur": 102,
+     "start": 814
+    }
+   ],
+   "start": 814,
+   "dur": 102,
+   "words": [
+    {
+     "w": "Aku",
+     "s": 817,
+     "e": 828
+    },
+    {
+     "w": "masukkan",
+     "s": 828,
+     "e": 848
+    },
+    {
+     "w": "bodi",
+     "s": 848,
+     "e": 861
+    },
+    {
+     "w": "Fujifilm",
+     "s": 861,
+     "e": 882
+    },
+    {
+     "w": "X-T3",
+     "s": 882,
+     "e": 892
+    },
+    {
+     "w": "dan",
+     "s": 892,
+     "e": 903
+    },
+    {
+     "w": "lens.",
+     "s": 903,
+     "e": 915
+    }
+   ],
+   "narration": "aku masukkan aku punya bodi Fujifilm X -T3 dan Lens,"
+  },
+  {
+   "kind": "talk",
+   "tag": "sling",
+   "clip": "20261203_204320",
+   "pieces": [
+    {
+     "src": 20,
+     "dur": 43,
+     "start": 916
+    },
+    {
+     "src": 69,
+     "dur": 65,
+     "start": 959
+    },
+    {
+     "src": 147,
+     "dur": 73,
+     "start": 1024
+    }
+   ],
+   "start": 916,
+   "dur": 181,
+   "words": [
+    {
+     "w": "So",
+     "s": 918,
+     "e": 925
+    },
+    {
+     "w": "beg",
+     "s": 925,
+     "e": 935
+    },
+    {
+     "w": "ni",
+     "s": 935,
+     "e": 942
+    },
+    {
+     "w": "kau",
+     "s": 942,
+     "e": 951
+    },
+    {
+     "w": "boleh",
+     "s": 951,
+     "e": 964
+    },
+    {
+     "w": "sling",
+     "s": 964,
+     "e": 976
+    },
+    {
+     "w": "dekat",
+     "s": 976,
+     "e": 989
+    },
+    {
+     "w": "badan.",
+     "s": 989,
+     "e": 1002
+    },
+    {
+     "w": "Kat",
+     "s": 1002,
+     "e": 1011
+    },
+    {
+     "w": "sini",
+     "s": 1011,
+     "e": 1022
+    },
+    {
+     "w": "boleh",
+     "s": 1022,
+     "e": 1034
+    },
+    {
+     "w": "adjust,",
+     "s": 1034,
+     "e": 1049
+    },
+    {
+     "w": "nak",
+     "s": 1049,
+     "e": 1058
+    },
+    {
+     "w": "panjang",
+     "s": 1058,
+     "e": 1074
+    },
+    {
+     "w": "ke",
+     "s": 1074,
+     "e": 1081
+    },
+    {
+     "w": "pendek.",
+     "s": 1081,
+     "e": 1096
+    }
+   ],
+   "narration": "beg ni kau boleh sling dekat badan. So, kat sini kau boleh adjust. Kau nak panjang ke pendek, boleh buka."
+  },
+  {
+   "kind": "talk",
+   "tag": "zip",
+   "clip": "20261203_204320",
+   "pieces": [
+    {
+     "src": 428,
+     "dur": 68,
+     "start": 1097
+    }
+   ],
+   "start": 1097,
+   "dur": 68,
+   "words": [
+    {
+     "w": "Dekat",
+     "s": 1098,
+     "e": 1105
+    },
+    {
+     "w": "belakang",
+     "s": 1105,
+     "e": 1114
+    },
+    {
+     "w": "ni",
+     "s": 1114,
+     "e": 1118
+    },
+    {
+     "w": "pun",
+     "s": 1118,
+     "e": 1122
+    },
+    {
+     "w": "ada",
+     "s": 1122,
+     "e": 1127
+    },
+    {
+     "w": "zip",
+     "s": 1127,
+     "e": 1132
+    },
+    {
+     "w": "yang",
+     "s": 1132,
+     "e": 1137
+    },
+    {
+     "w": "korang",
+     "s": 1137,
+     "e": 1145
+    },
+    {
+     "w": "boleh",
+     "s": 1145,
+     "e": 1151
+    },
+    {
+     "w": "letak",
+     "s": 1151,
+     "e": 1158
+    },
+    {
+     "w": "barang.",
+     "s": 1158,
+     "e": 1165
+    }
+   ],
+   "narration": "dekat belakang ni pun ada zip juga yang korang boleh letak barang."
+  },
+  {
+   "kind": "talk",
+   "tag": "travel",
+   "clip": "20261203_204320",
+   "pieces": [
+    {
+     "src": 561,
+     "dur": 68,
+     "start": 1165
+    },
+    {
+     "src": 648,
+     "dur": 45,
+     "start": 1233
+    },
+    {
+     "src": 702,
+     "dur": 104,
+     "start": 1278
+    }
+   ],
+   "start": 1165,
+   "dur": 217,
+   "words": [
+    {
+     "w": "Kalau",
+     "s": 1165,
+     "e": 1179
+    },
+    {
+     "w": "korang",
+     "s": 1179,
+     "e": 1194
+    },
+    {
+     "w": "nak",
+     "s": 1194,
+     "e": 1204
+    },
+    {
+     "w": "beli",
+     "s": 1204,
+     "e": 1216
+    },
+    {
+     "w": "untuk",
+     "s": 1216,
+     "e": 1230
+    },
+    {
+     "w": "travel,",
+     "s": 1230,
+     "e": 1245
+    },
+    {
+     "w": "untuk",
+     "s": 1245,
+     "e": 1259
+    },
+    {
+     "w": "letak",
+     "s": 1259,
+     "e": 1273
+    },
+    {
+     "w": "kamera",
+     "s": 1273,
+     "e": 1288
+    },
+    {
+     "w": "ataupun",
+     "s": 1288,
+     "e": 1306
+    },
+    {
+     "w": "nak",
+     "s": 1306,
+     "e": 1316
+    },
+    {
+     "w": "jalan-jalan,",
+     "s": 1316,
+     "e": 1339
+    },
+    {
+     "w": "sangat",
+     "s": 1339,
+     "e": 1355
+    },
+    {
+     "w": "sesuai",
+     "s": 1355,
+     "e": 1371
+    },
+    {
+     "w": "lah.",
+     "s": 1371,
+     "e": 1381
+    }
+   ],
+   "narration": "So, kalau korang nak beli untuk kegunaan travel untuk letak kamera ataupun nak jalan -jalan. So, sangat sesuai lah."
+  },
+  {
+   "kind": "talk",
+   "tag": "pbank",
+   "clip": "20261203_204320",
+   "pieces": [
+    {
+     "src": 806,
+     "dur": 38,
+     "start": 1382
+    },
+    {
+     "src": 857,
+     "dur": 39,
+     "start": 1420
+    }
+   ],
+   "start": 1382,
+   "dur": 77,
+   "words": [
+    {
+     "w": "Boleh",
+     "s": 1384,
+     "e": 1392
+    },
+    {
+     "w": "letak",
+     "s": 1392,
+     "e": 1401
+    },
+    {
+     "w": "power",
+     "s": 1401,
+     "e": 1409
+    },
+    {
+     "w": "bank",
+     "s": 1409,
+     "e": 1416
+    },
+    {
+     "w": "dan",
+     "s": 1416,
+     "e": 1422
+    },
+    {
+     "w": "macam-macam",
+     "s": 1422,
+     "e": 1437
+    },
+    {
+     "w": "lagi",
+     "s": 1437,
+     "e": 1444
+    },
+    {
+     "w": "dalam",
+     "s": 1444,
+     "e": 1453
+    },
+    {
+     "w": "ni.",
+     "s": 1453,
+     "e": 1458
+    }
+   ],
+   "narration": "Boleh letak power bank dan macam -macam lagi lah dalam ni."
+  },
+  {
+   "kind": "talk",
+   "tag": "cta",
+   "clip": "20261203_204320",
+   "pieces": [
+    {
+     "src": 894,
+     "dur": 45,
+     "start": 1459
+    },
+    {
+     "src": 949,
+     "dur": 34,
+     "start": 1504
+    },
+    {
+     "src": 989,
+     "dur": 125,
+     "start": 1538
+    }
+   ],
+   "start": 1459,
+   "dur": 204,
+   "words": [
+    {
+     "w": "So",
+     "s": 1460,
+     "e": 1466
+    },
+    {
+     "w": "aku",
+     "s": 1466,
+     "e": 1475
+    },
+    {
+     "w": "sangat",
+     "s": 1475,
+     "e": 1489
+    },
+    {
+     "w": "recommend",
+     "s": 1489,
+     "e": 1508
+    },
+    {
+     "w": "untuk",
+     "s": 1508,
+     "e": 1520
+    },
+    {
+     "w": "korang",
+     "s": 1520,
+     "e": 1534
+    },
+    {
+     "w": "beli",
+     "s": 1534,
+     "e": 1544
+    },
+    {
+     "w": "beg",
+     "s": 1544,
+     "e": 1553
+    },
+    {
+     "w": "ni.",
+     "s": 1553,
+     "e": 1560
+    },
+    {
+     "w": "Kalau",
+     "s": 1560,
+     "e": 1572
+    },
+    {
+     "w": "korang",
+     "s": 1572,
+     "e": 1585
+    },
+    {
+     "w": "berminat,",
+     "s": 1585,
+     "e": 1603
+    },
+    {
+     "w": "aku",
+     "s": 1603,
+     "e": 1611
+    },
+    {
+     "w": "sharekan",
+     "s": 1611,
+     "e": 1629
+    },
+    {
+     "w": "link",
+     "s": 1629,
+     "e": 1639
+    },
+    {
+     "w": "dekat",
+     "s": 1639,
+     "e": 1651
+    },
+    {
+     "w": "bawah.",
+     "s": 1651,
+     "e": 1663
+    }
+   ],
+   "narration": "So, aku sangat recommend lah untuk korang beli beg ni. Kalau korang berminat, aku sharekan link dekat bawah."
+  }
+ ]
+}

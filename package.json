@@ -18,7 +18,9 @@
     "preview:chair": "remotion render ChairReel out/chair_preview.mp4 --crf=24 --log=error",
     "preview:bag": "remotion render BagReel out/bag_preview.mp4 --crf=24 --log=error",
     "preview:drill": "remotion render DrillReel out/drill_preview.mp4 --crf=24 --log=error",
-    "preview:bag2": "remotion render BagV2 out/bag2_preview.mp4 --crf=24 --log=error"
+    "preview:bag2": "remotion render BagV2 out/bag2_preview.mp4 --crf=24 --log=error",
+    "product:build": "python3 scripts/build_product.py",
+    "product:check": "python3 scripts/build_product.py --check"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",

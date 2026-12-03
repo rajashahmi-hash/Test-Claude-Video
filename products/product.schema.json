@@ -1,0 +1,229 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "product.schema.json",
+  "title": "Product video configuration",
+  "description": "One affiliate product video. Human-authored; scripts/build_product.py turns `segments` into the generated edl.json that the generic composition reads.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "format", "media", "transcript", "clips", "segments", "style", "layout", "audio", "edit", "graphics", "cover"],
+  "definitions": {
+    "anchor": {
+      "description": "A point on the output timeline. String forms: 'start:<tag>', 'end:<tag>', 'word:<tag>:<prefix>' (word start), 'wordEnd:<tag>:<prefix>' (word end), 'total' (start of end card). A number is an absolute output frame. The object form adds a frame offset.",
+      "oneOf": [
+        {"type": "integer", "minimum": 0},
+        {"type": "string", "pattern": "^(total|(start|end):[a-z0-9_]+|(word|wordEnd):[a-z0-9_]+:[a-z0-9]+)$"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["at"],
+          "properties": {
+            "at": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "string", "pattern": "^(total|(start|end):[a-z0-9_]+|(word|wordEnd):[a-z0-9_]+:[a-z0-9]+)$"}]},
+            "offset": {"type": "integer"}
+          }
+        }
+      ]
+    },
+    "color": {
+      "description": "Hex colour or a token: $accent, $yellow, $green, $red.",
+      "type": "string",
+      "pattern": "^(#[0-9A-Fa-f]{6}|\\$(accent|yellow|green|red))$"
+    },
+    "sfxFile": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "Basename in public/sfx/ (without .wav)."},
+    "sfx": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "vol"],
+      "properties": {
+        "file": {"$ref": "#/definitions/sfxFile"},
+        "vol": {"type": "number", "minimum": 0, "maximum": 1},
+        "at": {"$ref": "#/definitions/anchor", "description": "Global cues only. On a graphic, the cue is placed at the graphic's `from`."},
+        "offset": {"type": "integer", "description": "Frames relative to the anchor."}
+      }
+    },
+    "graphicSfx": {
+      "description": "Omit to use the kind's default cues; [] for silence.",
+      "type": "array",
+      "items": {"$ref": "#/definitions/sfx"}
+    },
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "label": {"type": "string"},
+        "x": {"type": "integer"}, "y": {"type": "integer"}, "w": {"type": "integer", "minimum": 1}, "h": {"type": "integer", "minimum": 1},
+        "segments": {"type": "array", "items": {"type": "string"}, "description": "Only active during these segments (default: whole video)."}
+      }
+    }
+  },
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Folder name under products/ and the composition id suffix."},
+    "title": {"type": "string"},
+    "notes": {"type": "string"},
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "fps"],
+      "properties": {
+        "width": {"const": 1080}, "height": {"const": 1920}, "fps": {"const": 30},
+        "maxSeconds": {"type": "number", "description": "Fail validation if the video (cover + edit + end card) is longer. Shopee Video: 59."}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Where the raw clips come from. Never put a Drive URL here.",
+      "properties": {
+        "workDir": {"type": "string", "description": "Relative to the repo (pipeline WORK_DIR/<id>)."},
+        "landscape": {"type": "array", "items": {"type": "string"}, "description": "Clip aliases recorded in landscape."}
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["footageDir", "voiceDir", "ambDir"],
+      "description": "Processed media locations. The engine reads public/footage, public/voice and public/amb; these must match.",
+      "properties": {
+        "footageDir": {"const": "public/footage"},
+        "voiceDir": {"const": "public/voice"},
+        "ambDir": {"const": "public/amb"}
+      }
+    },
+    "transcript": {"type": "string", "description": "Whisper transcript (pipeline/transcribe.py output), relative to repo."},
+    "clips": {
+      "type": "object",
+      "description": "Alias -> clip id (file basename in public/footage).",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$"}
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag", "type", "clip", "a", "b"],
+        "properties": {
+          "tag": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "role": {"type": "string", "description": "Story role, e.g. hook, proof, product, carry, use, cta."},
+          "type": {"enum": ["talk", "broll"]},
+          "clip": {"type": "string", "description": "Clip alias."},
+          "a": {"type": "number", "minimum": 0, "description": "Source start (seconds)."},
+          "b": {"type": "number", "minimum": 0, "description": "Source end (seconds)."},
+          "caption": {"type": "string", "description": "Talk only: corrected Malay subtitle text of what is said. Empty for sound-only bits."},
+          "showCaption": {"type": "boolean", "default": true},
+          "raw": {"type": "boolean", "description": "Talk only: keep the whole range, no pause cutting (ASMR / product sounds)."},
+          "speed": {"type": "number", "exclusiveMinimum": 0, "description": "B-roll only."},
+          "amb": {"type": "boolean", "description": "B-roll only: keep original ambient sound."},
+          "video": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["clip", "a"],
+            "description": "Talk only: show another clip's picture under this audio.",
+            "properties": {"clip": {"type": "string"}, "a": {"type": "number", "minimum": 0}}
+          },
+          "captionY": {"type": "integer", "description": "Override layout.captionY for this segment."}
+        }
+      }
+    },
+    "edl": {"type": "string", "description": "Generated by scripts/build_product.py. Do not edit by hand."},
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accent"],
+      "properties": {
+        "accent": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "grade": {"type": "string", "description": "CSS filter used as the colour grade."},
+        "captionMaxChars": {"type": "integer", "minimum": 8}
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["captionY"],
+      "properties": {
+        "captionY": {"type": "integer", "description": "Default subtitle top (px)."},
+        "keepOut": {"type": "array", "items": {"$ref": "#/definitions/box"}, "description": "Product / hands protection zones; validation warns when text or graphics overlap them."}
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["music"],
+      "properties": {
+        "music": {"type": "string", "pattern": "^music/[A-Za-z0-9_.-]+\\.mp3$"},
+        "musicDefault": {"type": "number", "minimum": 0, "maximum": 1, "description": "Music gain for every segment unless overridden (engine default: 0.15 talk / 0.85 b-roll)."},
+        "musicBySegment": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}},
+        "ambVolume": {"type": "number", "minimum": 0, "maximum": 2}
+      }
+    },
+    "edit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["endShot"],
+      "properties": {
+        "coverFrames": {"type": "integer", "minimum": 0, "default": 9, "description": "Frames of the cover image at the start (pick it as the Shopee cover)."},
+        "flashSegments": {"type": "array", "items": {"type": "string"}},
+        "extraFlashes": {"type": "array", "items": {"$ref": "#/definitions/anchor"}},
+        "zooms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "scale", "ox", "oy"],
+            "properties": {
+              "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"},
+              "scale": {"type": "number", "minimum": 1, "maximum": 2}, "ox": {"type": "integer"}, "oy": {"type": "integer"}
+            }
+          }
+        },
+        "endShot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["clip", "from"],
+          "properties": {"clip": {"type": "string"}, "from": {"type": "integer", "minimum": 0, "description": "Source frame."}}
+        }
+      }
+    },
+    "sfx": {"type": "array", "items": {"allOf": [{"$ref": "#/definitions/sfx"}, {"required": ["at"]}]}, "description": "Cues not tied to a graphic (section whooshes, clicks, …)."},
+    "graphics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "properties": {
+          "kind": {"enum": ["pill", "pillRow", "slam", "stamp", "typeLabel", "speedBadge", "ctaLink", "endCard", "hookTitle", "titleCard", "checklist"]},
+          "id": {"type": "string"},
+          "sfx": {"$ref": "#/definitions/graphicSfx"}
+        },
+        "allOf": [
+          {"if": {"properties": {"kind": {"const": "pill"}}}, "then": {"additionalProperties": false, "required": ["from", "to", "text"], "properties": {"kind": {}, "id": {}, "sfx": {}, "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"}, "text": {"type": "string"}, "check": {"type": "boolean", "default": true}, "y": {"type": "integer"}}}},
+          {"if": {"properties": {"kind": {"const": "pillRow"}}}, "then": {"additionalProperties": false, "required": ["to", "items"], "properties": {"kind": {}, "id": {}, "sfx": {}, "to": {"$ref": "#/definitions/anchor"}, "y": {"type": "integer"}, "itemSfx": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["file", "vol"], "properties": {"file": {"$ref": "#/definitions/sfxFile"}, "vol": {"type": "number"}}}]}, "items": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["at", "text"], "properties": {"at": {"$ref": "#/definitions/anchor"}, "text": {"type": "string"}}}}}}},
+          {"if": {"properties": {"kind": {"const": "slam"}}}, "then": {"additionalProperties": false, "required": ["from", "to", "text"], "properties": {"kind": {}, "id": {}, "sfx": {}, "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"}, "text": {"type": "string"}, "y": {"type": "integer"}, "size": {"type": "integer"}, "color": {"$ref": "#/definitions/color"}}}},
+          {"if": {"properties": {"kind": {"const": "stamp"}}}, "then": {"additionalProperties": false, "required": ["from", "to", "text"], "properties": {"kind": {}, "id": {}, "sfx": {}, "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"}, "text": {"type": "string"}, "size": {"type": "integer"}, "color": {"$ref": "#/definitions/color"}, "y": {"type": "integer"}, "sub": {"type": "string"}}}},
+          {"if": {"properties": {"kind": {"const": "typeLabel"}}}, "then": {"additionalProperties": false, "required": ["from", "to", "text"], "properties": {"kind": {}, "id": {}, "sfx": {}, "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"}, "text": {"type": "string"}, "y": {"type": "integer"}}}},
+          {"if": {"properties": {"kind": {"const": "speedBadge"}}}, "then": {"additionalProperties": false, "required": ["segment"], "properties": {"kind": {}, "id": {}, "sfx": {}, "segment": {"type": "string"}}}},
+          {"if": {"properties": {"kind": {"const": "ctaLink"}}}, "then": {"additionalProperties": false, "required": ["from"], "properties": {"kind": {}, "id": {}, "sfx": {}, "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"}, "text": {"type": "string"}}}},
+          {"if": {"properties": {"kind": {"const": "endCard"}}}, "then": {"additionalProperties": false, "required": ["line"], "properties": {"kind": {}, "id": {}, "sfx": {}, "line": {"type": "string"}}}},
+          {"if": {"properties": {"kind": {"const": "hookTitle"}}}, "then": {"additionalProperties": false, "required": ["to", "lines"], "properties": {"kind": {}, "id": {}, "sfx": {}, "to": {"$ref": "#/definitions/anchor"}, "y": {"type": "integer"}, "lines": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["text", "at", "size"], "properties": {"text": {"type": "string"}, "at": {"$ref": "#/definitions/anchor"}, "size": {"type": "integer"}, "color": {"$ref": "#/definitions/color"}}}}, "banner": {"type": "object", "additionalProperties": false, "required": ["text", "at", "color"], "properties": {"text": {"type": "string"}, "at": {"$ref": "#/definitions/anchor"}, "color": {"$ref": "#/definitions/color"}}}}}},
+          {"if": {"properties": {"kind": {"const": "titleCard"}}}, "then": {"additionalProperties": false, "required": ["from", "to", "brand", "name", "chips"], "properties": {"kind": {}, "id": {}, "sfx": {}, "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"}, "brand": {"type": "string"}, "name": {"type": "string"}, "chips": {"type": "array", "items": {"type": "string"}}}}},
+          {"if": {"properties": {"kind": {"const": "checklist"}}}, "then": {"additionalProperties": false, "required": ["from", "to", "title", "rows"], "properties": {"kind": {}, "id": {}, "sfx": {}, "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"}, "title": {"type": "string"}, "width": {"type": "integer"}, "itemSfx": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["file", "vol"], "properties": {"file": {"$ref": "#/definitions/sfxFile"}, "vol": {"type": "number"}}}]}, "rows": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["at", "text"], "properties": {"at": {"$ref": "#/definitions/anchor"}, "text": {"type": "string"}, "icon": {"enum": ["check", "warn", "minus"]}}}}}}}
+        ]
+      }
+    },
+    "cover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "y", "lines"],
+      "description": "Same fields as src/covers/Covers.tsx CoverProps (image background only).",
+      "properties": {
+        "image": {"type": "string", "pattern": "^covers/[A-Za-z0-9_.-]+\\.(jpg|png)$", "description": "Under public/."},
+        "y": {"type": "integer"},
+        "chip": {"type": "object", "additionalProperties": false, "required": ["text", "color"], "properties": {"text": {"type": "string"}, "color": {"$ref": "#/definitions/color"}}},
+        "lines": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["text", "size"], "properties": {"text": {"type": "string"}, "size": {"type": "integer"}, "color": {"$ref": "#/definitions/color"}}}},
+        "banner": {"type": "object", "additionalProperties": false, "required": ["text", "color"], "properties": {"text": {"type": "string"}, "color": {"$ref": "#/definitions/color"}}}
+      }
+    }
+  }
+}

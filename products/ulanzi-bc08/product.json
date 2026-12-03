@@ -1,0 +1,121 @@
+{
+  "$schema": "../product.schema.json",
+  "id": "ulanzi-bc08",
+  "title": "Ulanzi BC08 Camera Sling Bag",
+  "notes": "Pilot of the config system. Every value is transcribed from scripts/plans/bag2.py, src/bag2/BagV2.tsx and the `bag` entry of src/covers/Covers.tsx; the original BagV2 composition is unchanged. Faceless POV footage: the bag and hands fill y≈520-1920, the wall above is the text band.",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "maxSeconds": 59},
+  "source": {"workDir": ".work/ulanzi-bc08"},
+  "media": {"footageDir": "public/footage", "voiceDir": "public/voice", "ambDir": "public/amb"},
+  "transcript": "data/transcript_8.json",
+  "edl": "products/ulanzi-bc08/edl.json",
+  "clips": {
+    "B1": "20261203_204131",
+    "B2": "20261203_204154",
+    "B3": "20261203_204226",
+    "B4": "20261203_204302",
+    "B5": "20261203_204320"
+  },
+  "segments": [
+    {"tag": "hook", "role": "hook", "type": "talk", "clip": "B1", "a": 2.25, "b": 12.2, "showCaption": false,
+     "caption": "Guys, kamera, lens, bateri dan iPad dan charger. Muat dalam satu beg je."},
+    {"tag": "pack", "role": "proof", "type": "broll", "clip": "B2", "a": 3.0, "b": 19.6, "speed": 3.5},
+    {"tag": "fits", "role": "proof", "type": "talk", "clip": "B2", "a": 20.15, "b": 23.05, "showCaption": false,
+     "caption": "Okay, nampaknya muat untuk satu beg."},
+    {"tag": "open", "role": "product", "type": "talk", "clip": "B3", "a": 0.75, "b": 5.05,
+     "caption": "Nak buka beg ni, dia cuma perlu macam ni sahaja."},
+    {"tag": "part", "role": "product", "type": "talk", "clip": "B3", "a": 9.25, "b": 14.25,
+     "caption": "So ada partition dekat dalam ni yang korang boleh pilih dan set."},
+    {"tag": "pocket", "role": "product", "type": "talk", "clip": "B3", "a": 14.75, "b": 18.05,
+     "caption": "Ada juga pocket dekat sini yang kita boleh letak barang."},
+    {"tag": "gear", "role": "product", "type": "talk", "clip": "B4", "a": 2.95, "b": 6.35,
+     "caption": "Aku masukkan bodi Fujifilm X-T3 dan lens."},
+    {"tag": "sling", "role": "carry", "type": "talk", "clip": "B5", "a": 0.65, "b": 7.35,
+     "caption": "So beg ni kau boleh sling dekat badan. Kat sini boleh adjust, nak panjang ke pendek."},
+    {"tag": "zip", "role": "carry", "type": "talk", "clip": "B5", "a": 14.25, "b": 16.55,
+     "caption": "Dekat belakang ni pun ada zip yang korang boleh letak barang."},
+    {"tag": "travel", "role": "use", "type": "talk", "clip": "B5", "a": 18.65, "b": 26.85,
+     "caption": "Kalau korang nak beli untuk travel, untuk letak kamera ataupun nak jalan-jalan, sangat sesuai lah."},
+    {"tag": "pbank", "role": "use", "type": "talk", "clip": "B5", "a": 26.85, "b": 29.85,
+     "caption": "Boleh letak power bank dan macam-macam lagi dalam ni."},
+    {"tag": "cta", "role": "cta", "type": "talk", "clip": "B5", "a": 29.8, "b": 37.15,
+     "caption": "So aku sangat recommend untuk korang beli beg ni. Kalau korang berminat, aku sharekan link dekat bawah."}
+  ],
+  "style": {
+    "accent": "#4FC3FF",
+    "grade": "contrast(1.06) saturate(1.03) brightness(1.05)",
+    "captionMaxChars": 15
+  },
+  "layout": {
+    "captionY": 282,
+    "keepOut": [
+      {"label": "bag, gear and hands", "x": 0, "y": 520, "w": 1080, "h": 1400}
+    ]
+  },
+  "audio": {
+    "music": "music/bgm_viva.mp3",
+    "musicDefault": 0.12,
+    "musicBySegment": {"pack": 0.8}
+  },
+  "edit": {
+    "coverFrames": 9,
+    "flashSegments": ["pack", "open", "sling", "travel"],
+    "zooms": [
+      {"from": "start:fits", "to": "end:fits", "scale": 1.12, "ox": 600, "oy": 820},
+      {"from": {"at": "word:gear:fujifilm", "offset": -4}, "to": "end:gear", "scale": 1.22, "ox": 470, "oy": 1010},
+      {"from": "start:pocket", "to": "end:pocket", "scale": 1.1, "ox": 540, "oy": 1000},
+      {"from": "start:zip", "to": "end:zip", "scale": 1.12, "ox": 560, "oy": 1000}
+    ],
+    "endShot": {"clip": "B1", "from": 30}
+  },
+  "sfx": [
+    {"at": {"at": "start:pack", "offset": -3}, "file": "whoosh_long", "vol": 0.36},
+    {"at": {"at": "start:open", "offset": -3}, "file": "whoosh_a", "vol": 0.36},
+    {"at": {"at": "start:open", "offset": 2}, "file": "k_click_002", "vol": 0.34},
+    {"at": {"at": "start:sling", "offset": -3}, "file": "whoosh_a", "vol": 0.34},
+    {"at": {"at": "start:travel", "offset": -3}, "file": "whoosh_b", "vol": 0.34}
+  ],
+  "graphics": [
+    {"kind": "pillRow", "id": "hook-gear", "to": "end:hook", "y": 262,
+     "items": [
+       {"at": "word:hook:kamera", "text": "KAMERA"},
+       {"at": "word:hook:lens", "text": "LENS"},
+       {"at": "word:hook:bateri", "text": "BATERI"},
+       {"at": "word:hook:ipad", "text": "iPAD"},
+       {"at": "word:hook:charger", "text": "CHARGER"}
+     ]},
+    {"kind": "slam", "id": "hook-promise", "from": "word:hook:muat", "to": "end:hook", "text": "1 BEG JE?!", "y": 1150, "size": 150, "color": "$yellow"},
+    {"kind": "speedBadge", "segment": "pack"},
+    {"kind": "stamp", "id": "fits", "from": {"at": "start:fits", "offset": 2}, "to": "end:fits", "text": "MUAT! ✓", "size": 140, "color": "$green",
+     "sfx": [{"file": "impact_soft", "vol": 0.34}, {"file": "k_confirmation_002", "vol": 0.32, "offset": 2}]},
+    {"kind": "typeLabel", "id": "brand", "from": "start:open", "to": "end:open", "text": "ULANZI BC08 • CAMERA SLING BAG"},
+    {"kind": "pill", "from": {"at": "word:part:partition", "offset": -2}, "to": "end:part", "text": "PARTITION BOLEH SET"},
+    {"kind": "pill", "from": {"at": "word:pocket:pocket", "offset": -2}, "to": "end:pocket", "text": "POCKET DALAM"},
+    {"kind": "pill", "from": {"at": "word:gear:fujifilm", "offset": -2}, "to": "end:gear", "text": "FUJIFILM X-T3 + LENS",
+     "sfx": [{"file": "whoosh_b", "vol": 0.3, "offset": -2}, {"file": "sparkle", "vol": 0.24}]},
+    {"kind": "pill", "from": {"at": "word:sling:adjust", "offset": -2}, "to": "end:sling", "text": "TALI SLING BOLEH ADJUST",
+     "sfx": [{"file": "k_click_002", "vol": 0.32}]},
+    {"kind": "pill", "from": {"at": "word:zip:zip", "offset": -2}, "to": "end:zip", "text": "ZIP BELAKANG",
+     "sfx": [{"file": "zipper", "vol": 0.42, "offset": -4}]},
+    {"kind": "pillRow", "id": "uses", "to": "end:pbank", "itemSfx": {"file": "ding", "vol": 0.2},
+     "items": [
+       {"at": "word:travel:travel", "text": "TRAVEL"},
+       {"at": "word:travel:kamera", "text": "KAMERA"},
+       {"at": "word:travel:jalan", "text": "JALAN-JALAN"},
+       {"at": "word:pbank:power", "text": "POWER BANK"}
+     ]},
+    {"kind": "stamp", "id": "recommend", "from": {"at": "word:cta:recommend", "offset": -1}, "to": {"at": "word:cta:link", "offset": 4},
+     "text": "RECOMMENDED!", "size": 84, "color": "$accent", "y": 380},
+    {"kind": "ctaLink", "from": {"at": "end:cta", "offset": -8}, "to": "total", "text": "LINK DEKAT BAWAH"},
+    {"kind": "endCard", "line": "Nak review gear kamera lain?"}
+  ],
+  "cover": {
+    "image": "covers/bag.jpg",
+    "y": 290,
+    "chip": {"text": "ULANZI BC08 SLING BAG", "color": "#4FC3FF"},
+    "lines": [
+      {"text": "SEMUA NI", "size": 130},
+      {"text": "MUAT 1 BEG?!", "size": 128, "color": "$yellow"}
+    ],
+    "banner": {"text": "KAMERA • LENS • iPAD", "color": "$red"}
+  }
+}
