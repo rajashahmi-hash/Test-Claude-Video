@@ -3,3 +3,4 @@ out/
 public/footage/
 public/voice/
 .work/
+__pycache__/
