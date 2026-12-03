@@ -30,11 +30,11 @@
     {"tag": "gear", "role": "product", "type": "talk", "clip": "B4", "a": 2.95, "b": 6.35,
      "caption": "Aku masukkan bodi Fujifilm X-T3 dan lens."},
     {"tag": "sling", "role": "carry", "type": "talk", "clip": "B5", "a": 0.65, "b": 7.35,
-     "caption": "So beg ni kau boleh sling dekat badan. Kat sini boleh adjust, nak panjang ke pendek."},
+     "caption": "beg ni kau boleh sling dekat badan. Kat sini boleh adjust, nak panjang ke pendek."},
     {"tag": "zip", "role": "carry", "type": "talk", "clip": "B5", "a": 14.25, "b": 16.55,
      "caption": "Dekat belakang ni pun ada zip yang korang boleh letak barang."},
     {"tag": "travel", "role": "use", "type": "talk", "clip": "B5", "a": 18.65, "b": 26.85,
-     "caption": "Kalau korang nak beli untuk travel, untuk letak kamera ataupun nak jalan-jalan, sangat sesuai lah."},
+     "caption": "Kalau korang nak beli untuk kegunaan travel, untuk letak kamera ataupun nak jalan-jalan, sangat sesuai lah."},
     {"tag": "pbank", "role": "use", "type": "talk", "clip": "B5", "a": 26.85, "b": 29.85,
      "caption": "Boleh letak power bank dan macam-macam lagi dalam ni."},
     {"tag": "cta", "role": "cta", "type": "talk", "clip": "B5", "a": 29.8, "b": 37.15,
@@ -106,7 +106,7 @@
        {"at": "word:travel:jalan", "text": "JALAN-JALAN"},
        {"at": "word:pbank:power", "text": "POWER BANK"}
      ]},
-    {"kind": "stamp", "id": "recommend", "from": {"at": "word:cta:recommend", "offset": -1}, "to": {"at": "word:cta:link", "offset": 4},
+    {"kind": "stamp", "id": "recommend", "from": {"at": "word:cta:recommend", "offset": -1}, "to": {"at": "wordEnd:cta:ni", "offset": 3},
      "text": "RECOMMENDED!", "size": 84, "color": "$accent", "y": 380},
     {"kind": "ctaLink", "from": {"at": "end:cta", "offset": -8}, "to": "total", "text": "LINK DEKAT BAWAH"},
     {"kind": "endCard", "line": "Nak review gear kamera lain?"}
