@@ -2,10 +2,10 @@ import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {Edl, EdlJson, END_CARD, makeEdl} from '../engine/edl';
 import {Cue, ReelBase} from '../engine/Reel';
-import {Check, Checklist, Chip, CtaLink, EndCard, HookTitle, Minus, SpeedBadge, Stamp, TitleCard, Warn, YELLOW} from '../engine/ui';
+import {Badge, Check, Checklist, Chip, CtaLink, EndCard, Headphones, HookTitle, MicIcon, Minus, Plug, SpeedBadge, Stamp, TitleCard, Warn, YELLOW} from '../engine/ui';
 import {CheckPill, PillRow, Slam, TypeLabel} from '../engine/graphics';
 import {Cover, CoverProps} from '../covers/Covers';
-import {Anchor, Color, Graphic, ProductConfig, SfxCue} from './types';
+import {Anchor, Color, Graphic, IconSpec, ProductConfig, SfxCue} from './types';
 
 /*
  * Generic config-driven product video.
@@ -39,6 +39,7 @@ const DEFAULT_SFX: Record<Graphic['kind'], {file: string; vol: number; offset?: 
     {file: 'pop', vol: 0.3, offset: 26},
   ],
   checklist: [],
+  badge: [{file: 'pop', vol: 0.3}],
 };
 const DEFAULT_ITEM_SFX: Partial<Record<Graphic['kind'], {file: string; vol: number}>> = {
   pillRow: {file: 'pop', vol: 0.26},
@@ -101,6 +102,24 @@ export const makeProductReel = (cfg: ProductConfig, edlJson: EdlJson): BuiltProd
 
   // ---------- graphics ----------
   const icon = (i?: 'check' | 'warn' | 'minus') => (i === 'warn' ? <Warn /> : i === 'minus' ? <Minus /> : <Check />);
+  /** Named icon -> existing ui.tsx icon component; unset size/colour keep the component's own defaults. */
+  const namedIcon = (spec: IconSpec): React.ReactNode => {
+    const c = spec.color === undefined ? undefined : color(spec.color, accent);
+    switch (spec.name) {
+      case 'check':
+        return <Check size={spec.size} color={c} />;
+      case 'warn':
+        return <Warn size={spec.size} />;
+      case 'minus':
+        return <Minus size={spec.size} />;
+      case 'mic':
+        return <MicIcon size={spec.size} color={c} />;
+      case 'headphones':
+        return <Headphones size={spec.size} color={c} />;
+      case 'plug':
+        return <Plug size={spec.size} color={c} />;
+    }
+  };
   const renderGraphic = (g: Graphic, i: number): React.ReactNode => {
     switch (g.kind) {
       case 'pill':
@@ -151,9 +170,32 @@ export const makeProductReel = (cfg: ProductConfig, edlJson: EdlJson): BuiltProd
             title={g.title}
             accent={accent}
             width={g.width}
+            icon={g.icon ? namedIcon(g.icon) : undefined}
             rows={g.rows.map((r) => ({at: at(r.at), txt: r.text, icon: icon(r.icon)}))}
           />
         );
+      case 'badge': {
+        // Same markup as the hand-written products: <Badge><Chip style>{icon} {text}</Chip></Badge>
+        const style: React.CSSProperties = {};
+        if (g.size !== undefined) style.fontSize = g.size;
+        if (g.padding !== undefined) style.padding = g.padding;
+        const iconEl = g.icon ? namedIcon(g.icon) : null;
+        const body = g.parts
+          ? g.parts.map((pt, k) =>
+              typeof pt === 'string' ? <React.Fragment key={k}>{pt}</React.Fragment> : <span key={k} style={{color: color(pt.color, accent)}}>{pt.text}</span>,
+            )
+          : iconEl
+            ? ` ${g.text ?? ''}`
+            : g.text;
+        return (
+          <Badge key={i} from={at(g.from)} to={at(g.to)} y={g.y} rot={g.rot}>
+            <Chip style={Object.keys(style).length ? style : undefined}>
+              {iconEl}
+              {body}
+            </Chip>
+          </Badge>
+        );
+      }
     }
   };
   const overlays = <AbsoluteFill>{cfg.graphics.map(renderGraphic)}</AbsoluteFill>;

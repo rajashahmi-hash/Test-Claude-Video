@@ -6,6 +6,10 @@ export type AnchorRef = number | string;
 export type Anchor = AnchorRef | {at: AnchorRef; offset?: number};
 export type Color = string; // '#RRGGBB' or '$accent' | '$yellow' | '$green' | '$red'
 
+export type IconName = 'check' | 'warn' | 'minus' | 'mic' | 'headphones' | 'plug';
+export type IconSpec = {name: IconName; size?: number; color?: Color};
+export type TextPart = string | {text: string; color: Color};
+
 export type SfxCue = {file: string; vol: number; at?: Anchor; offset?: number};
 type WithSfx = {id?: string; sfx?: SfxCue[]};
 type ItemSfx = {file: string; vol: number} | null;
@@ -22,7 +26,8 @@ export type Graphic = WithSfx &
     | {kind: 'endCard'; line: string}
     | {kind: 'hookTitle'; to: Anchor; y?: number; lines: {text: string; at: Anchor; size: number; color?: Color}[]; banner?: {text: string; at: Anchor; color: Color}}
     | {kind: 'titleCard'; from: Anchor; to: Anchor; brand: string; name: string; chips: string[]}
-    | {kind: 'checklist'; from: Anchor; to: Anchor; title: string; width?: number; itemSfx?: ItemSfx; rows: {at: Anchor; text: string; icon?: 'check' | 'warn' | 'minus'}[]}
+    | {kind: 'checklist'; from: Anchor; to: Anchor; title: string; width?: number; icon?: IconSpec; itemSfx?: ItemSfx; rows: {at: Anchor; text: string; icon?: 'check' | 'warn' | 'minus'}[]}
+    | {kind: 'badge'; from: Anchor; to: Anchor; text?: string; parts?: TextPart[]; icon?: IconSpec; y?: number; rot?: number; size?: number; padding?: string}
   );
 
 export type ProductSegment = {

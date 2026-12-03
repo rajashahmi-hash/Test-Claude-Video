@@ -1,0 +1,145 @@
+{
+  "$schema": "../product.schema.json",
+  "id": "ugreen-earbud-60",
+  "title": "UGREEN Earbud (60-second cut)",
+  "notes": "Second pilot. Faithful transcription of the original Ugreen60 composition: segments from scripts/plans/ugreen60.py (which derives from ugreen.py: drops ramp0, ramp, bye; re-cuts test and cta), graphics, SFX and engine props from src/ugreen/UgreenReel.tsx evaluated for the 60s EDL (has() guards drop both speed badges and their two whooshes), cover from the `ugreen` entry of src/covers/Covers.tsx. Original has no cover frame. Legacy subtitle timing for the parity test. Faceless POV footage.",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "maxSeconds": 59},
+  "source": {"workDir": ".work/ugreen-earbud-60"},
+  "media": {"footageDir": "public/footage", "voiceDir": "public/voice", "ambDir": "public/amb"},
+  "transcript": "data/transcript_2.json",
+  "edl": "products/ugreen-earbud-60/edl.json",
+  "clips": {
+    "A": "20261127_155738",
+    "B": "20261127_155812",
+    "C": "20261127_155927",
+    "D": "20261127_160014",
+    "E": "20261127_160104"
+  },
+  "segments": [
+    {"tag": "hook", "role": "hook", "type": "talk", "clip": "A", "a": 8.95, "b": 16.8, "video": {"clip": "C", "a": 9.4}, "showCaption": false,
+     "caption": "Aku beli earbud yang berharga RM30, which is bawah RM50. Berbaloi ke?"},
+    {"tag": "title", "role": "intro", "type": "talk", "clip": "A", "a": 2.15, "b": 8.75,
+     "caption": "Aku nak review sikit Ugreen Earbud"},
+    {"tag": "unbox", "role": "unbox", "type": "talk", "clip": "B", "a": 8.65, "b": 10.35,
+     "caption": "So ni earbudnya."},
+    {"tag": "small", "role": "unbox", "type": "talk", "clip": "B", "a": 35.45, "b": 38.35,
+     "caption": "Oh, kecil je. Okay, not bad."},
+    {"tag": "test", "role": "test", "type": "talk", "clip": "C", "a": 2.15, "b": 7.7,
+     "caption": "Sekarang aku tengah test quality sound"},
+    {"tag": "t_delay", "role": "test", "type": "talk", "clip": "C", "a": 10.05, "b": 12.95,
+     "caption": "So far tak ada delay."},
+    {"tag": "t_clear", "role": "test", "type": "talk", "clip": "C", "a": 14.45, "b": 20.15,
+     "caption": "So far clear. Bunyi memang ikut gambar. Tak ada masalah."},
+    {"tag": "pro", "role": "pros", "type": "talk", "clip": "D", "a": 2.75, "b": 11.65,
+     "caption": "Kelebihan dia, dia kecil so korang boleh letak dalam poket. Mudah lah untuk dibawa ke mana-mana"},
+    {"tag": "con1", "role": "cons", "type": "talk", "clip": "D", "a": 20.75, "b": 25.55,
+     "caption": "So far aku rasa yang model premium tu lebih clear."},
+    {"tag": "con2", "role": "cons", "type": "talk", "clip": "D", "a": 25.75, "b": 28.85,
+     "caption": "Dia punya bass pun lagi padu kalau nak compare dengan Ugreen."},
+    {"tag": "verdict", "role": "verdict", "type": "talk", "clip": "D", "a": 28.85, "b": 33.35,
+     "caption": "Tapi tak boleh expect lebih lah, sebab yang ni bajet punya earbud."},
+    {"tag": "cta", "role": "cta", "type": "talk", "clip": "E", "a": 11.05, "b": 15.95,
+     "caption": "Boleh tekan produk di bawah video ni lah."}
+  ],
+  "style": {
+    "accent": "#3BD671",
+    "subtitleTiming": "legacy"
+  },
+  "layout": {
+    "captionY": 700,
+    "keepOut": [
+      {"label": "earbuds, case, box and hands (measured at segment mid-points)", "x": 0, "y": 780, "w": 1080, "h": 1140,
+       "segments": ["hook", "title", "unbox", "test", "t_delay", "t_clear", "pro", "con1", "con2", "verdict", "cta"]},
+      {"label": "small: open case lifted toward the camera", "x": 0, "y": 380, "w": 1080, "h": 1540, "segments": ["small"]}
+    ]
+  },
+  "audio": {
+    "music": "music/bgm_ugreen.mp3"
+  },
+  "edit": {
+    "coverFrames": 0,
+    "flashSegments": ["title", "test", "pro"],
+    "endShot": {"clip": "C", "from": 300}
+  },
+  "sfx": [
+    {"at": 0, "file": "impact", "vol": 0.5},
+    {"at": 7, "file": "chaching", "vol": 0.3},
+    {"at": 16, "file": "impact_soft", "vol": 0.38},
+    {"at": {"at": "start:small", "offset": -8}, "file": "swoosh_down", "vol": 0.3},
+    {"at": "word:t_delay:delay", "file": "ding", "vol": 0.3},
+    {"at": "word:t_clear:clear", "file": "ding", "vol": 0.3},
+    {"at": "word:t_clear:ikut", "file": "ding_hi", "vol": 0.3},
+    {"at": "word:pro:poket", "file": "ding", "vol": 0.3},
+    {"at": "word:pro:mudah", "file": "ding_hi", "vol": 0.28},
+    {"at": "word:con1:premium", "file": "warn", "vol": 0.3},
+    {"at": "word:con2:bass", "file": "warn", "vol": 0.3}
+  ],
+  "graphics": [
+    {"kind": "hookTitle", "id": "hook", "to": "end:hook",
+     "lines": [
+       {"text": "EARBUD", "at": 0, "size": 100},
+       {"text": "RM30", "at": 7, "size": 190, "color": "$yellow"}
+     ],
+     "banner": {"text": "BERBALOI KE TAK?", "at": 16, "color": "$red"},
+     "sfx": []},
+    {"kind": "titleCard", "id": "title", "from": "start:title", "to": {"at": "end:title", "offset": 8},
+     "brand": "UGREEN", "name": "EARBUDS", "chips": ["WIRELESS", "BLUETOOTH", "RM30"],
+     "sfx": [
+       {"file": "whoosh_a", "vol": 0.45, "offset": -4},
+       {"file": "pop", "vol": 0.3, "offset": 14},
+       {"file": "pop", "vol": 0.3, "offset": 20},
+       {"file": "chaching", "vol": 0.22, "offset": 26}
+     ]},
+    {"kind": "badge", "id": "unboxing", "from": "start:unbox", "to": "end:unbox", "text": "UNBOXING",
+     "sfx": [{"file": "k_select_002", "vol": 0.4}]},
+    {"kind": "badge", "id": "compact", "from": "word:small:kecil", "to": "end:small", "text": "COMPACT",
+     "icon": {"name": "check"}, "rot": -3, "size": 46,
+     "sfx": [{"file": "sparkle", "vol": 0.35}]},
+    {"kind": "checklist", "id": "sound-test", "from": "start:test", "to": "end:t_clear", "title": "SOUND TEST",
+     "icon": {"name": "headphones", "size": 34, "color": "$accent"}, "itemSfx": null,
+     "rows": [
+       {"at": "word:t_delay:delay", "text": "Tak ada delay", "icon": "check"},
+       {"at": "word:t_clear:clear", "text": "Bunyi clear", "icon": "check"},
+       {"at": "word:t_clear:ikut", "text": "Sync dengan video", "icon": "check"}
+     ],
+     "sfx": [
+       {"file": "whoosh_long", "vol": 0.38, "offset": -4},
+       {"file": "k_click_002", "vol": 0.4, "offset": 2}
+     ]},
+    {"kind": "checklist", "id": "pros-cons", "from": "start:pro", "to": {"at": "start:verdict", "offset": 4}, "title": "PROS & CONS",
+     "itemSfx": null,
+     "rows": [
+       {"at": "word:pro:poket", "text": "Kecil, muat poket", "icon": "check"},
+       {"at": "word:pro:mudah", "text": "Senang bawa", "icon": "check"},
+       {"at": "word:con1:premium", "text": "Kurang clear vs premium", "icon": "minus"},
+       {"at": "word:con2:bass", "text": "Bass kurang padu", "icon": "minus"}
+     ],
+     "sfx": [{"file": "whoosh_a", "vol": 0.4, "offset": -4}]},
+    {"kind": "stamp", "id": "verdict", "from": {"at": "word:verdict:bajet", "offset": -1}, "to": "end:verdict",
+     "text": "BAJET-FRIENDLY", "size": 92, "color": "$accent", "sub": "RM30 je — jangan expect lebih",
+     "sfx": [
+       {"file": "riser", "vol": 0.28, "offset": -43},
+       {"file": "impact", "vol": 0.5}
+     ]},
+    {"kind": "ctaLink", "from": {"at": "word:cta:tekan", "offset": -6}, "to": "total",
+     "sfx": [
+       {"file": "k_click_002", "vol": 0.45},
+       {"file": "pop", "vol": 0.3, "offset": 2}
+     ]},
+    {"kind": "endCard", "line": "Nak review gadget bajet lain?",
+     "sfx": [
+       {"file": "whoosh_long", "vol": 0.35, "offset": -4},
+       {"file": "pop", "vol": 0.3, "offset": 8}
+     ]}
+  ],
+  "cover": {
+    "image": "covers/ugreen.jpg",
+    "y": 330,
+    "chip": {"text": "UGREEN EARBUD", "color": "#3BD671"},
+    "lines": [
+      {"text": "EARBUD", "size": 150},
+      {"text": "RM30", "size": 250, "color": "$yellow"}
+    ],
+    "banner": {"text": "BERBALOI KE TAK?", "color": "$red"}
+  }
+}

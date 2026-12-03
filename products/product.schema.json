@@ -45,6 +45,23 @@
       "type": "array",
       "items": {"$ref": "#/definitions/sfx"}
     },
+    "iconSpec": {
+      "description": "Named icon from src/engine/ui.tsx. Unset size/color keep the component's defaults; color is ignored by warn and minus.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {"enum": ["check", "warn", "minus", "mic", "headphones", "plug"]},
+        "size": {"type": "integer", "minimum": 8},
+        "color": {"$ref": "#/definitions/color"}
+      }
+    },
+    "textPart": {
+      "oneOf": [
+        {"type": "string"},
+        {"type": "object", "additionalProperties": false, "required": ["text", "color"], "properties": {"text": {"type": "string"}, "color": {"$ref": "#/definitions/color"}}}
+      ]
+    },
     "box": {
       "type": "object",
       "additionalProperties": false,
@@ -194,7 +211,7 @@
         "type": "object",
         "required": ["kind"],
         "properties": {
-          "kind": {"enum": ["pill", "pillRow", "slam", "stamp", "typeLabel", "speedBadge", "ctaLink", "endCard", "hookTitle", "titleCard", "checklist"]},
+          "kind": {"enum": ["pill", "pillRow", "slam", "stamp", "typeLabel", "speedBadge", "ctaLink", "endCard", "hookTitle", "titleCard", "checklist", "badge"]},
           "id": {"type": "string"},
           "sfx": {"$ref": "#/definitions/graphicSfx"}
         },
@@ -209,7 +226,8 @@
           {"if": {"properties": {"kind": {"const": "endCard"}}}, "then": {"additionalProperties": false, "required": ["line"], "properties": {"kind": {}, "id": {}, "sfx": {}, "line": {"type": "string"}}}},
           {"if": {"properties": {"kind": {"const": "hookTitle"}}}, "then": {"additionalProperties": false, "required": ["to", "lines"], "properties": {"kind": {}, "id": {}, "sfx": {}, "to": {"$ref": "#/definitions/anchor"}, "y": {"type": "integer"}, "lines": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["text", "at", "size"], "properties": {"text": {"type": "string"}, "at": {"$ref": "#/definitions/anchor"}, "size": {"type": "integer"}, "color": {"$ref": "#/definitions/color"}}}}, "banner": {"type": "object", "additionalProperties": false, "required": ["text", "at", "color"], "properties": {"text": {"type": "string"}, "at": {"$ref": "#/definitions/anchor"}, "color": {"$ref": "#/definitions/color"}}}}}},
           {"if": {"properties": {"kind": {"const": "titleCard"}}}, "then": {"additionalProperties": false, "required": ["from", "to", "brand", "name", "chips"], "properties": {"kind": {}, "id": {}, "sfx": {}, "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"}, "brand": {"type": "string"}, "name": {"type": "string"}, "chips": {"type": "array", "items": {"type": "string"}}}}},
-          {"if": {"properties": {"kind": {"const": "checklist"}}}, "then": {"additionalProperties": false, "required": ["from", "to", "title", "rows"], "properties": {"kind": {}, "id": {}, "sfx": {}, "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"}, "title": {"type": "string"}, "width": {"type": "integer"}, "itemSfx": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["file", "vol"], "properties": {"file": {"$ref": "#/definitions/sfxFile"}, "vol": {"type": "number"}}}]}, "rows": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["at", "text"], "properties": {"at": {"$ref": "#/definitions/anchor"}, "text": {"type": "string"}, "icon": {"enum": ["check", "warn", "minus"]}}}}}}}
+          {"if": {"properties": {"kind": {"const": "checklist"}}}, "then": {"additionalProperties": false, "required": ["from", "to", "title", "rows"], "properties": {"kind": {}, "id": {}, "sfx": {}, "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"}, "title": {"type": "string"}, "width": {"type": "integer"}, "icon": {"$ref": "#/definitions/iconSpec"}, "itemSfx": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["file", "vol"], "properties": {"file": {"$ref": "#/definitions/sfxFile"}, "vol": {"type": "number"}}}]}, "rows": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["at", "text"], "properties": {"at": {"$ref": "#/definitions/anchor"}, "text": {"type": "string"}, "icon": {"enum": ["check", "warn", "minus"]}}}}}}},
+          {"if": {"properties": {"kind": {"const": "badge"}}}, "then": {"additionalProperties": false, "required": ["from", "to"], "oneOf": [{"required": ["text"], "not": {"required": ["parts"]}}, {"required": ["parts"], "not": {"required": ["text"]}}], "properties": {"kind": {}, "id": {}, "sfx": {}, "from": {"$ref": "#/definitions/anchor"}, "to": {"$ref": "#/definitions/anchor"}, "text": {"type": "string", "description": "Plain chip text, rendered after the icon with one space (as in the hand-written products)."}, "parts": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/textPart"}, "description": "Text fragments; object parts are coloured. Use instead of text."}, "icon": {"$ref": "#/definitions/iconSpec"}, "y": {"type": "integer"}, "rot": {"type": "number"}, "size": {"type": "integer", "minimum": 12, "description": "Chip font size (Chip default 40)."}, "padding": {"type": "string", "pattern": "^[0-9]+px( [0-9]+px){0,3}$"}}}}
         ]
       }
     },
