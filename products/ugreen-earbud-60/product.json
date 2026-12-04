@@ -19,7 +19,7 @@
     {"tag": "hook", "role": "hook", "type": "talk", "clip": "A", "a": 8.95, "b": 16.8, "video": {"clip": "C", "a": 9.4}, "showCaption": false,
      "caption": "Aku beli earbud yang berharga RM30, which is bawah RM50. Berbaloi ke?"},
     {"tag": "title", "role": "intro", "type": "talk", "clip": "A", "a": 2.15, "b": 8.75,
-     "caption": "Aku nak review sikit Ugreen Earbud"},
+     "caption": "Aku nak review sikit berkenaan aku punya Ugreen Earbud"},
     {"tag": "unbox", "role": "unbox", "type": "talk", "clip": "B", "a": 8.65, "b": 10.35,
      "caption": "So ni earbudnya."},
     {"tag": "small", "role": "unbox", "type": "talk", "clip": "B", "a": 35.45, "b": 38.35,
@@ -30,26 +30,28 @@
      "caption": "So far tak ada delay."},
     {"tag": "t_clear", "role": "test", "type": "talk", "clip": "C", "a": 14.45, "b": 20.15,
      "caption": "So far clear. Bunyi memang ikut gambar. Tak ada masalah."},
-    {"tag": "pro", "role": "pros", "type": "talk", "clip": "D", "a": 2.75, "b": 11.65,
-     "caption": "Kelebihan dia, dia kecil so korang boleh letak dalam poket. Mudah lah untuk dibawa ke mana-mana"},
+    {"tag": "pro", "role": "pros", "type": "talk", "clip": "D", "a": 2.75, "b": 11.65, "captionY": 520,
+     "caption": "So nak cakap pasal kelebihan dia, dia kecil so korang boleh letak dalam poket. Mudah lah untuk dibawa ke mana-mana"},
     {"tag": "con1", "role": "cons", "type": "talk", "clip": "D", "a": 20.75, "b": 25.55,
      "caption": "So far aku rasa yang model premium tu lebih clear."},
     {"tag": "con2", "role": "cons", "type": "talk", "clip": "D", "a": 25.75, "b": 28.85,
-     "caption": "Dia punya bass pun lagi padu kalau nak compare dengan Ugreen."},
+     "caption": "Dia punya bass pun lagi padu kalau nak compare yang Ugreen."},
     {"tag": "verdict", "role": "verdict", "type": "talk", "clip": "D", "a": 28.85, "b": 33.35,
      "caption": "Tapi tak boleh expect lebih lah, sebab yang ni bajet punya earbud."},
-    {"tag": "cta", "role": "cta", "type": "talk", "clip": "E", "a": 11.05, "b": 15.95,
+    {"tag": "cta", "role": "cta", "type": "talk", "clip": "E", "a": 11.05, "b": 15.95, "captionY": 450, "showCaption": false,
      "caption": "Boleh tekan produk di bawah video ni lah."}
   ],
   "style": {
     "accent": "#3BD671",
-    "subtitleTiming": "legacy"
+    "subtitleTiming": "aligned"
   },
   "layout": {
     "captionY": 700,
     "keepOut": [
       {"label": "earbuds, case, box and hands (measured at segment mid-points)", "x": 0, "y": 780, "w": 1080, "h": 1140,
-       "segments": ["hook", "title", "unbox", "test", "t_delay", "t_clear", "pro", "con1", "con2", "verdict", "cta"]},
+       "segments": ["hook", "title", "unbox", "test", "t_delay", "t_clear", "con1", "con2", "verdict"]},
+      {"label": "pro: case lifted toward the camera (highest ≈ y 650–670 at 30.5–31.0 s)", "x": 0, "y": 640, "w": 1080, "h": 1280, "segments": ["pro"]},
+      {"label": "cta: product box, top-right corner up to ≈ y 520 (50.3 s, 52.8–54.4 s)", "x": 0, "y": 515, "w": 1080, "h": 1405, "segments": ["cta"]},
       {"label": "small: open case lifted toward the camera", "x": 0, "y": 380, "w": 1080, "h": 1540, "segments": ["small"]}
     ]
   },
