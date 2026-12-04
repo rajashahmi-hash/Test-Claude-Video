@@ -157,7 +157,7 @@
     },
     {
      "w": "Ugreen",
-     "s": 271,
+     "s": 310,
      "e": 332
     },
     {
@@ -166,7 +166,7 @@
      "e": 357
     }
    ],
-   "narration": "Aku nak review sikit berkenaan aku punya Ugreen Earbud."
+   "narration": "Aku nak review sikit berkenaan aku punya Ugreen* Earbud."
   },
   {
    "kind": "talk",
@@ -279,12 +279,22 @@
     {
      "w": "tengah",
      "s": 523,
-     "e": 542
+     "e": 548
     },
     {
      "w": "test",
-     "s": 542,
-     "e": 586
+     "s": 559,
+     "e": 579
+    },
+    {
+     "w": "dia",
+     "s": 586,
+     "e": 592
+    },
+    {
+     "w": "punya",
+     "s": 592,
+     "e": 602
     },
     {
      "w": "quality",
@@ -297,7 +307,7 @@
      "e": 642
     }
    ],
-   "narration": "so sekarang aku tengah test dia punya quality sound"
+   "narration": "so sekarang aku tengah* test* dia punya quality sound"
   },
   {
    "kind": "talk",
@@ -466,6 +476,11 @@
      "w": "dia,",
      "s": 963,
      "e": 969
+    },
+    {
+     "w": "mungkin",
+     "s": 974,
+     "e": 979
     },
     {
      "w": "dia",
