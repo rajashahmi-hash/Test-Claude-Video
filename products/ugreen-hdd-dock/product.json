@@ -1,0 +1,148 @@
+{
+  "$schema": "../product.schema.json",
+  "id": "ugreen-hdd-dock",
+  "title": "UGREEN SATA HDD Docking Station",
+  "notes": "Faceless POV review of the UGREEN 2-bay SATA hard drive docking station. Six clips (20261204_2118xx–2123xx). Subtitle timing: aligned against data/transcript_ugreen-hdd-dock.json (Whisper, cleaned). Caption corrections vs Whisper: 'hadis' -> 'hard disk' (hook). Power supply is mentioned three times in the footage; only the 'kelemahan' line is kept. 'boleh dibuang fungsi' (unclear) is not used. Clone is spoken (clone segment) but not demonstrated on screen, so it is presented as a stated feature only. PRIVACY: clip D (20261204_212115) shows a chat/browser window on the monitor at about 19–38 s; no picture from that range is used (detect plays clip D picture from 38 s, File Explorer). Mic audio is hot (≈ −10 LUFS, flat-top clipping in source); used as delivered through the standard voice chain.",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "maxSeconds": 59},
+  "source": {"workDir": ".work/ugreen-hdd-dock"},
+  "media": {"footageDir": "public/footage", "voiceDir": "public/voice", "ambDir": "public/amb"},
+  "transcript": "data/transcript_ugreen-hdd-dock.json",
+  "edl": "products/ugreen-hdd-dock/edl.json",
+  "clips": {
+    "A": "20261204_211814",
+    "B": "20261204_211831",
+    "C": "20261204_212008",
+    "D": "20261204_212115",
+    "E": "20261204_212220",
+    "F": "20261204_212304"
+  },
+  "segments": [
+    {"tag": "hook", "role": "hook", "type": "talk", "clip": "A", "a": 2.1, "b": 7.15, "showCaption": false,
+     "caption": "Guys, hard disk lama korang jangan buang dulu guys, masih boleh digunakan."},
+    {"tag": "intro", "role": "intro", "type": "talk", "clip": "B", "a": 3.0, "b": 5.8, "captionY": 600,
+     "caption": "UGREEN SATA hard drive docking station."},
+    {"tag": "unbox", "role": "unbox", "type": "talk", "clip": "B", "a": 19.2, "b": 21.45, "video": {"clip": "B", "a": 32.0},
+     "caption": "Ni docking station dia."},
+    {"tag": "slots", "role": "unbox", "type": "talk", "clip": "B", "a": 35.6, "b": 37.2,
+     "caption": "Korang boleh letak 2 hard disk."},
+    {"tag": "easy", "role": "setup", "type": "talk", "clip": "C", "a": 1.55, "b": 3.35,
+     "caption": "Ni memang betul-betul senang guys, nak guna."},
+    {"tag": "insert1", "role": "setup", "type": "talk", "clip": "C", "a": 8.8, "b": 10.05,
+     "caption": "Just masukkan je."},
+    {"tag": "insert2", "role": "setup", "type": "talk", "clip": "C", "a": 11.9, "b": 14.9,
+     "caption": "And then, lagi satu, masukkan."},
+    {"tag": "power", "role": "setup", "type": "talk", "clip": "D", "a": 10.0, "b": 11.6,
+     "caption": "So aku akan power on."},
+    {"tag": "detect", "role": "proof", "type": "talk", "clip": "D", "a": 34.75, "b": 36.45, "video": {"clip": "D", "a": 38.0}, "captionY": 1330,
+     "caption": "Detect, korang tengok."},
+    {"tag": "old", "role": "proof", "type": "talk", "clip": "D", "a": 41.25, "b": 44.1, "captionY": 1330,
+     "caption": "See, aku boleh tengok balik hard disk aku yang lama,"},
+    {"tag": "new", "role": "proof", "type": "talk", "clip": "D", "a": 46.95, "b": 49.2, "captionY": 1330,
+     "caption": "yang baru aku letak."},
+    {"tag": "pros", "role": "pros", "type": "talk", "clip": "E", "a": 2.0, "b": 11.3,
+     "caption": "So pada aku benda ni sangat senang untuk digunakan, harga pun murah, aku dapat dengan harga di bawah RM100."},
+    {"tag": "con", "role": "cons", "type": "talk", "clip": "E", "a": 12.25, "b": 18.5,
+     "caption": "Tapi dia punya kelemahan, dia perlukan power adapter lah untuk hidupkan."},
+    {"tag": "clone", "role": "feature", "type": "talk", "clip": "E", "a": 21.5, "b": 29.6,
+     "caption": "Ada lagi satu, korang boleh guna juga untuk clone HDD korang lah, which is kalau 2TB korang boleh clone ke 2TB as a backup."},
+    {"tag": "cta", "role": "cta", "type": "talk", "clip": "F", "a": 4.55, "b": 7.85, "showCaption": false,
+     "caption": "Kalau korang berminat, aku share kan link dekat bawah."}
+  ],
+  "style": {
+    "accent": "#3BD671",
+    "subtitleTiming": "aligned"
+  },
+  "layout": {
+    "captionY": 620,
+    "keepOut": [
+      {"label": "hands, drives, dock and box (from contact sheets; to be re-measured in Phase 3)", "x": 0, "y": 780, "w": 1080, "h": 1140,
+       "segments": ["hook", "unbox", "slots", "easy", "insert1", "insert2", "power", "pros", "con", "clone"]},
+      {"label": "intro: box lifted toward the camera", "x": 0, "y": 760, "w": 1080, "h": 1160, "segments": ["intro"]},
+      {"label": "monitor screen (File Explorer proof)", "x": 0, "y": 440, "w": 1080, "h": 820, "segments": ["detect", "old", "new"]},
+      {"label": "cta: product box held up", "x": 0, "y": 560, "w": 1080, "h": 1360, "segments": ["cta"]}
+    ]
+  },
+  "audio": {
+    "music": "music/bgm_ugreen.mp3"
+  },
+  "edit": {
+    "coverFrames": 0,
+    "flashSegments": ["intro", "easy", "pros"],
+    "endShot": {"clip": "D", "from": 360}
+  },
+  "sfx": [
+    {"at": 0, "file": "impact", "vol": 0.5},
+    {"at": "word:pros:murah", "file": "chaching", "vol": 0.25},
+    {"at": "word:con:adapter", "file": "warn", "vol": 0.3}
+  ],
+  "graphics": [
+    {"kind": "hookTitle", "id": "hook", "to": "end:hook",
+     "lines": [
+       {"text": "HARD DISK", "at": 0, "size": 120},
+       {"text": "LAMA?", "at": 8, "size": 190, "color": "$yellow"}
+     ],
+     "banner": {"text": "JANGAN BUANG!", "at": 40, "color": "$red"},
+     "sfx": [{"file": "impact_soft", "vol": 0.38, "offset": 40}]},
+    {"kind": "titleCard", "id": "title", "from": "start:intro", "to": {"at": "end:intro", "offset": 8},
+     "brand": "UGREEN", "name": "HDD DOCK", "chips": ["2 BAY", "SATA", "5G SPEED"],
+     "sfx": [
+       {"file": "whoosh_a", "vol": 0.45, "offset": -4},
+       {"file": "pop", "vol": 0.3, "offset": 14},
+       {"file": "pop", "vol": 0.3, "offset": 20}
+     ]},
+    {"kind": "badge", "id": "unboxing", "from": "start:unbox", "to": "end:unbox", "text": "UNBOXING",
+     "sfx": [{"file": "k_select_002", "vol": 0.4}]},
+    {"kind": "badge", "id": "two-bay", "from": "word:slots:letak", "to": "end:slots", "text": "2 HARD DISK",
+     "icon": {"name": "check"}, "rot": -3, "size": 46,
+     "sfx": [{"file": "sparkle", "vol": 0.35}]},
+    {"kind": "checklist", "id": "setup", "from": "start:easy", "to": "end:power", "title": "SETUP",
+     "icon": {"name": "plug", "size": 34, "color": "$accent"}, "itemSfx": null,
+     "rows": [
+       {"at": "word:insert1:masukkan", "text": "Masukkan HDD", "icon": "check"},
+       {"at": "word:insert2:masukkan", "text": "Slot kedua", "icon": "check"},
+       {"at": "word:power:power", "text": "Power on", "icon": "check"}
+     ],
+     "sfx": [
+       {"file": "whoosh_long", "vol": 0.38, "offset": -4},
+       {"file": "k_click_002", "vol": 0.4, "offset": 2}
+     ]},
+    {"kind": "badge", "id": "detected", "from": "word:detect:detect", "to": "end:new", "text": "DETECTED",
+     "icon": {"name": "check"}, "rot": -3, "size": 46,
+     "sfx": [{"file": "ding", "vol": 0.3}]},
+    {"kind": "checklist", "id": "pros-cons", "from": "start:pros", "to": {"at": "end:con", "offset": 8}, "title": "PROS & CONS",
+     "itemSfx": null,
+     "rows": [
+       {"at": "word:pros:senang", "text": "Senang guna", "icon": "check"},
+       {"at": "word:pros:murah", "text": "Harga murah", "icon": "check"},
+       {"at": "word:pros:bawah", "text": "Bawah RM100", "icon": "check"},
+       {"at": "word:con:adapter", "text": "Perlu power adapter", "icon": "minus"}
+     ],
+     "sfx": [{"file": "whoosh_a", "vol": 0.4, "offset": -4}]},
+    {"kind": "stamp", "id": "clone", "from": {"at": "word:clone:clone", "offset": -1}, "to": "end:clone",
+     "text": "BOLEH CLONE", "size": 92, "color": "$accent", "sub": "HDD 2TB → 2TB, untuk backup",
+     "sfx": [
+       {"file": "riser", "vol": 0.28, "offset": -43},
+       {"file": "impact", "vol": 0.5}
+     ]},
+    {"kind": "ctaLink", "from": {"at": "word:cta:berminat", "offset": -6}, "to": "total",
+     "sfx": [
+       {"file": "k_click_002", "vol": 0.45},
+       {"file": "pop", "vol": 0.3, "offset": 2}
+     ]},
+    {"kind": "endCard", "line": "Nak review gadget lain?",
+     "sfx": [
+       {"file": "whoosh_long", "vol": 0.35, "offset": -4},
+       {"file": "pop", "vol": 0.3, "offset": 8}
+     ]}
+  ],
+  "cover": {
+    "image": "covers/hdd_dock.jpg",
+    "y": 260,
+    "chip": {"text": "UGREEN HDD DOCK", "color": "#3BD671"},
+    "lines": [
+      {"text": "HARD DISK", "size": 150},
+      {"text": "LAMA?", "size": 230, "color": "$yellow"}
+    ],
+    "banner": {"text": "JANGAN BUANG!", "color": "$red"}
+  }
+}

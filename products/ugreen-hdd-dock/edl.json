@@ -1,0 +1,960 @@
+{
+ "fps": 30,
+ "total": 1381,
+ "segments": [
+  {
+   "kind": "talk",
+   "tag": "hook",
+   "clip": "20261204_211814",
+   "pieces": [
+    {
+     "src": 63,
+     "dur": 100,
+     "start": 0
+    },
+    {
+     "src": 178,
+     "dur": 36,
+     "start": 100
+    }
+   ],
+   "start": 0,
+   "dur": 136,
+   "words": [
+    {
+     "w": "Guys,",
+     "s": 5,
+     "e": 24
+    },
+    {
+     "w": "hard",
+     "s": 29,
+     "e": 33
+    },
+    {
+     "w": "disk",
+     "s": 33,
+     "e": 38
+    },
+    {
+     "w": "lama",
+     "s": 38,
+     "e": 44
+    },
+    {
+     "w": "korang",
+     "s": 44,
+     "e": 57
+    },
+    {
+     "w": "jangan",
+     "s": 57,
+     "e": 65
+    },
+    {
+     "w": "buang",
+     "s": 65,
+     "e": 75
+    },
+    {
+     "w": "dulu",
+     "s": 75,
+     "e": 82
+    },
+    {
+     "w": "guys,",
+     "s": 82,
+     "e": 92
+    },
+    {
+     "w": "masih",
+     "s": 101,
+     "e": 108
+    },
+    {
+     "w": "boleh",
+     "s": 108,
+     "e": 115
+    },
+    {
+     "w": "digunakan.",
+     "s": 115,
+     "e": 133
+    }
+   ],
+   "narration": "Guys, hadis lama korang jangan buang dulu guys, masih boleh digunakan,"
+  },
+  {
+   "kind": "talk",
+   "tag": "intro",
+   "clip": "20261204_211831",
+   "pieces": [
+    {
+     "src": 91,
+     "dur": 54,
+     "start": 136
+    },
+    {
+     "src": 148,
+     "dur": 26,
+     "start": 190
+    }
+   ],
+   "start": 136,
+   "dur": 80,
+   "words": [
+    {
+     "w": "UGREEN",
+     "s": 138,
+     "e": 152
+    },
+    {
+     "w": "SATA",
+     "s": 152,
+     "e": 164
+    },
+    {
+     "w": "hard",
+     "s": 164,
+     "e": 170
+    },
+    {
+     "w": "drive",
+     "s": 170,
+     "e": 184
+    },
+    {
+     "w": "docking",
+     "s": 184,
+     "e": 202
+    },
+    {
+     "w": "station.",
+     "s": 202,
+     "e": 213
+    }
+   ],
+   "narration": "UGREEN SATA hard drive docking station,"
+  },
+  {
+   "kind": "talk",
+   "tag": "unbox",
+   "clip": "20261204_211831",
+   "pieces": [
+    {
+     "src": 576,
+     "dur": 68,
+     "start": 216
+    }
+   ],
+   "start": 216,
+   "dur": 68,
+   "words": [
+    {
+     "w": "Ni",
+     "s": 218,
+     "e": 222
+    },
+    {
+     "w": "docking",
+     "s": 222,
+     "e": 244
+    },
+    {
+     "w": "station",
+     "s": 244,
+     "e": 266
+    },
+    {
+     "w": "dia.",
+     "s": 266,
+     "e": 281
+    }
+   ],
+   "videoClip": "20261204_211831",
+   "videoFrom": 960,
+   "narration": "ni docking station dia,"
+  },
+  {
+   "kind": "talk",
+   "tag": "slots",
+   "clip": "20261204_211831",
+   "pieces": [
+    {
+     "src": 1071,
+     "dur": 45,
+     "start": 284
+    }
+   ],
+   "start": 284,
+   "dur": 45,
+   "words": [
+    {
+     "w": "Korang",
+     "s": 284,
+     "e": 292
+    },
+    {
+     "w": "boleh",
+     "s": 292,
+     "e": 296
+    },
+    {
+     "w": "letak",
+     "s": 296,
+     "e": 305
+    },
+    {
+     "w": "2",
+     "s": 305,
+     "e": 311
+    },
+    {
+     "w": "hard",
+     "s": 311,
+     "e": 319
+    },
+    {
+     "w": "disk.",
+     "s": 319,
+     "e": 327
+    }
+   ],
+   "narration": "korang boleh letak 2 hard disk,"
+  },
+  {
+   "kind": "talk",
+   "tag": "easy",
+   "clip": "20261204_212008",
+   "pieces": [
+    {
+     "src": 46,
+     "dur": 54,
+     "start": 329
+    }
+   ],
+   "start": 329,
+   "dur": 54,
+   "words": [
+    {
+     "w": "Ni",
+     "s": 332,
+     "e": 337
+    },
+    {
+     "w": "memang",
+     "s": 337,
+     "e": 343
+    },
+    {
+     "w": "betul-betul",
+     "s": 343,
+     "e": 352
+    },
+    {
+     "w": "senang",
+     "s": 352,
+     "e": 360
+    },
+    {
+     "w": "guys,",
+     "s": 360,
+     "e": 364
+    },
+    {
+     "w": "nak",
+     "s": 364,
+     "e": 370
+    },
+    {
+     "w": "guna.",
+     "s": 370,
+     "e": 381
+    }
+   ],
+   "narration": "ni memang betul -betul senang guys, nak guna,"
+  },
+  {
+   "kind": "talk",
+   "tag": "insert1",
+   "clip": "20261204_212008",
+   "pieces": [
+    {
+     "src": 266,
+     "dur": 36,
+     "start": 383
+    }
+   ],
+   "start": 383,
+   "dur": 36,
+   "words": [
+    {
+     "w": "Just",
+     "s": 383,
+     "e": 389
+    },
+    {
+     "w": "masukkan",
+     "s": 389,
+     "e": 411
+    },
+    {
+     "w": "je.",
+     "s": 411,
+     "e": 417
+    }
+   ],
+   "narration": "just masukkan je,"
+  },
+  {
+   "kind": "talk",
+   "tag": "insert2",
+   "clip": "20261204_212008",
+   "pieces": [
+    {
+     "src": 357,
+     "dur": 41,
+     "start": 419
+    },
+    {
+     "src": 426,
+     "dur": 21,
+     "start": 460
+    }
+   ],
+   "start": 419,
+   "dur": 62,
+   "words": [
+    {
+     "w": "And",
+     "s": 421,
+     "e": 427
+    },
+    {
+     "w": "then,",
+     "s": 427,
+     "e": 432
+    },
+    {
+     "w": "lagi",
+     "s": 436,
+     "e": 442
+    },
+    {
+     "w": "satu,",
+     "s": 442,
+     "e": 451
+    },
+    {
+     "w": "masukkan.",
+     "s": 460,
+     "e": 479
+    }
+   ],
+   "narration": "and then, lagi satu, masukkan,"
+  },
+  {
+   "kind": "talk",
+   "tag": "power",
+   "clip": "20261204_212115",
+   "pieces": [
+    {
+     "src": 300,
+     "dur": 48,
+     "start": 481
+    }
+   ],
+   "start": 481,
+   "dur": 48,
+   "words": [
+    {
+     "w": "So",
+     "s": 483,
+     "e": 491
+    },
+    {
+     "w": "aku",
+     "s": 491,
+     "e": 500
+    },
+    {
+     "w": "akan",
+     "s": 500,
+     "e": 506
+    },
+    {
+     "w": "power",
+     "s": 506,
+     "e": 515
+    },
+    {
+     "w": "on.",
+     "s": 515,
+     "e": 527
+    }
+   ],
+   "narration": "so aku akan power on,"
+  },
+  {
+   "kind": "talk",
+   "tag": "detect",
+   "clip": "20261204_212115",
+   "pieces": [
+    {
+     "src": 1046,
+     "dur": 22,
+     "start": 529
+    },
+    {
+     "src": 1077,
+     "dur": 17,
+     "start": 551
+    }
+   ],
+   "start": 529,
+   "dur": 39,
+   "words": [
+    {
+     "w": "Detect,",
+     "s": 529,
+     "e": 539
+    },
+    {
+     "w": "korang",
+     "s": 551,
+     "e": 555
+    },
+    {
+     "w": "tengok.",
+     "s": 555,
+     "e": 566
+    }
+   ],
+   "videoClip": "20261204_212115",
+   "videoFrom": 1140,
+   "narration": "detect, korang tengok"
+  },
+  {
+   "kind": "talk",
+   "tag": "old",
+   "clip": "20261204_212115",
+   "pieces": [
+    {
+     "src": 1238,
+     "dur": 14,
+     "start": 568
+    },
+    {
+     "src": 1267,
+     "dur": 56,
+     "start": 582
+    }
+   ],
+   "start": 568,
+   "dur": 70,
+   "words": [
+    {
+     "w": "See,",
+     "s": 570,
+     "e": 574
+    },
+    {
+     "w": "aku",
+     "s": 583,
+     "e": 589
+    },
+    {
+     "w": "boleh",
+     "s": 589,
+     "e": 594
+    },
+    {
+     "w": "tengok",
+     "s": 594,
+     "e": 601
+    },
+    {
+     "w": "balik",
+     "s": 601,
+     "e": 609
+    },
+    {
+     "w": "hard",
+     "s": 609,
+     "e": 614
+    },
+    {
+     "w": "disk",
+     "s": 614,
+     "e": 618
+    },
+    {
+     "w": "aku",
+     "s": 618,
+     "e": 624
+    },
+    {
+     "w": "yang",
+     "s": 624,
+     "e": 627
+    },
+    {
+     "w": "lama,",
+     "s": 627,
+     "e": 636
+    }
+   ],
+   "narration": "see, aku boleh tengok balik hard disk aku yang lama"
+  },
+  {
+   "kind": "talk",
+   "tag": "new",
+   "clip": "20261204_212115",
+   "pieces": [
+    {
+     "src": 1430,
+     "dur": 46,
+     "start": 638
+    }
+   ],
+   "start": 638,
+   "dur": 46,
+   "words": [
+    {
+     "w": "yang",
+     "s": 638,
+     "e": 643
+    },
+    {
+     "w": "baru",
+     "s": 643,
+     "e": 656
+    },
+    {
+     "w": "aku",
+     "s": 656,
+     "e": 664
+    },
+    {
+     "w": "letak.",
+     "s": 664,
+     "e": 682
+    }
+   ],
+   "narration": "yang baru aku letak"
+  },
+  {
+   "kind": "talk",
+   "tag": "pros",
+   "clip": "20261204_212220",
+   "pieces": [
+    {
+     "src": 60,
+     "dur": 52,
+     "start": 684
+    },
+    {
+     "src": 124,
+     "dur": 53,
+     "start": 736
+    },
+    {
+     "src": 191,
+     "dur": 36,
+     "start": 789
+    },
+    {
+     "src": 250,
+     "dur": 89,
+     "start": 825
+    }
+   ],
+   "start": 684,
+   "dur": 230,
+   "words": [
+    {
+     "w": "So",
+     "s": 684,
+     "e": 686
+    },
+    {
+     "w": "pada",
+     "s": 686,
+     "e": 693
+    },
+    {
+     "w": "aku",
+     "s": 693,
+     "e": 700
+    },
+    {
+     "w": "benda",
+     "s": 700,
+     "e": 710
+    },
+    {
+     "w": "ni",
+     "s": 710,
+     "e": 714
+    },
+    {
+     "w": "sangat",
+     "s": 714,
+     "e": 728
+    },
+    {
+     "w": "senang",
+     "s": 728,
+     "e": 748
+    },
+    {
+     "w": "untuk",
+     "s": 748,
+     "e": 759
+    },
+    {
+     "w": "digunakan,",
+     "s": 759,
+     "e": 780
+    },
+    {
+     "w": "harga",
+     "s": 789,
+     "e": 799
+    },
+    {
+     "w": "pun",
+     "s": 799,
+     "e": 804
+    },
+    {
+     "w": "murah,",
+     "s": 804,
+     "e": 819
+    },
+    {
+     "w": "aku",
+     "s": 825,
+     "e": 832
+    },
+    {
+     "w": "dapat",
+     "s": 832,
+     "e": 842
+    },
+    {
+     "w": "dengan",
+     "s": 842,
+     "e": 848
+    },
+    {
+     "w": "harga",
+     "s": 848,
+     "e": 870
+    },
+    {
+     "w": "di",
+     "s": 870,
+     "e": 888
+    },
+    {
+     "w": "bawah",
+     "s": 888,
+     "e": 898
+    },
+    {
+     "w": "RM100.",
+     "s": 898,
+     "e": 912
+    }
+   ],
+   "narration": "so pada aku benda ni sangat senang untuk digunakan, harga pun murah, aku dapat dengan harga di bawah RM100"
+  },
+  {
+   "kind": "talk",
+   "tag": "con",
+   "clip": "20261204_212220",
+   "pieces": [
+    {
+     "src": 376,
+     "dur": 110,
+     "start": 914
+    },
+    {
+     "src": 501,
+     "dur": 54,
+     "start": 1024
+    }
+   ],
+   "start": 914,
+   "dur": 164,
+   "words": [
+    {
+     "w": "Tapi",
+     "s": 914,
+     "e": 928
+    },
+    {
+     "w": "dia",
+     "s": 928,
+     "e": 939
+    },
+    {
+     "w": "punya",
+     "s": 939,
+     "e": 947
+    },
+    {
+     "w": "kelemahan,",
+     "s": 947,
+     "e": 963
+    },
+    {
+     "w": "dia",
+     "s": 968,
+     "e": 972
+    },
+    {
+     "w": "perlukan",
+     "s": 972,
+     "e": 990
+    },
+    {
+     "w": "power",
+     "s": 990,
+     "e": 1030
+    },
+    {
+     "w": "adapter",
+     "s": 1030,
+     "e": 1043
+    },
+    {
+     "w": "lah",
+     "s": 1043,
+     "e": 1049
+    },
+    {
+     "w": "untuk",
+     "s": 1049,
+     "e": 1057
+    },
+    {
+     "w": "hidupkan.",
+     "s": 1057,
+     "e": 1075
+    }
+   ],
+   "narration": "tapi dia punya kelemahan, dia perlukan power adapter lah untuk hidupkan,"
+  },
+  {
+   "kind": "talk",
+   "tag": "clone",
+   "clip": "20261204_212220",
+   "pieces": [
+    {
+     "src": 649,
+     "dur": 37,
+     "start": 1078
+    },
+    {
+     "src": 689,
+     "dur": 97,
+     "start": 1115
+    },
+    {
+     "src": 803,
+     "dur": 85,
+     "start": 1212
+    }
+   ],
+   "start": 1078,
+   "dur": 219,
+   "words": [
+    {
+     "w": "Ada",
+     "s": 1078,
+     "e": 1087
+    },
+    {
+     "w": "lagi",
+     "s": 1087,
+     "e": 1095
+    },
+    {
+     "w": "satu,",
+     "s": 1095,
+     "e": 1106
+    },
+    {
+     "w": "korang",
+     "s": 1117,
+     "e": 1122
+    },
+    {
+     "w": "boleh",
+     "s": 1122,
+     "e": 1128
+    },
+    {
+     "w": "guna",
+     "s": 1128,
+     "e": 1138
+    },
+    {
+     "w": "juga",
+     "s": 1138,
+     "e": 1142
+    },
+    {
+     "w": "untuk",
+     "s": 1142,
+     "e": 1154
+    },
+    {
+     "w": "clone",
+     "s": 1154,
+     "e": 1167
+    },
+    {
+     "w": "HDD",
+     "s": 1167,
+     "e": 1181
+    },
+    {
+     "w": "korang",
+     "s": 1181,
+     "e": 1192
+    },
+    {
+     "w": "lah,",
+     "s": 1192,
+     "e": 1196
+    },
+    {
+     "w": "which",
+     "s": 1199,
+     "e": 1204
+    },
+    {
+     "w": "is",
+     "s": 1204,
+     "e": 1210
+    },
+    {
+     "w": "kalau",
+     "s": 1210,
+     "e": 1218
+    },
+    {
+     "w": "2TB",
+     "s": 1218,
+     "e": 1236
+    },
+    {
+     "w": "korang",
+     "s": 1236,
+     "e": 1244
+    },
+    {
+     "w": "boleh",
+     "s": 1244,
+     "e": 1250
+    },
+    {
+     "w": "clone",
+     "s": 1250,
+     "e": 1257
+    },
+    {
+     "w": "ke",
+     "s": 1257,
+     "e": 1262
+    },
+    {
+     "w": "2TB",
+     "s": 1262,
+     "e": 1278
+    },
+    {
+     "w": "as",
+     "s": 1278,
+     "e": 1283
+    },
+    {
+     "w": "a",
+     "s": 1283,
+     "e": 1286
+    },
+    {
+     "w": "backup.",
+     "s": 1286,
+     "e": 1295
+    }
+   ],
+   "narration": "ada lagi satu, korang boleh guna juga untuk clone HDD korang lah, which is kalau 2TB korang boleh clone ke 2TB as a backup,"
+  },
+  {
+   "kind": "talk",
+   "tag": "cta",
+   "clip": "20261204_212304",
+   "pieces": [
+    {
+     "src": 152,
+     "dur": 84,
+     "start": 1297
+    }
+   ],
+   "start": 1297,
+   "dur": 84,
+   "words": [
+    {
+     "w": "Kalau",
+     "s": 1297,
+     "e": 1305
+    },
+    {
+     "w": "korang",
+     "s": 1305,
+     "e": 1317
+    },
+    {
+     "w": "berminat,",
+     "s": 1317,
+     "e": 1332
+    },
+    {
+     "w": "aku",
+     "s": 1337,
+     "e": 1341
+    },
+    {
+     "w": "share",
+     "s": 1341,
+     "e": 1349
+    },
+    {
+     "w": "kan",
+     "s": 1349,
+     "e": 1354
+    },
+    {
+     "w": "link",
+     "s": 1354,
+     "e": 1360
+    },
+    {
+     "w": "dekat",
+     "s": 1360,
+     "e": 1366
+    },
+    {
+     "w": "bawah.",
+     "s": 1366,
+     "e": 1378
+    }
+   ],
+   "narration": "kalau korang berminat, aku share kan link dekat bawah."
+  }
+ ]
+}
