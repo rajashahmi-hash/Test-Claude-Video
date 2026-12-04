@@ -45,7 +45,7 @@ is_landscape() { local c; for c in "${LANDSCAPE[@]:-}"; do [[ "$c" == "$1" ]] &&
 run() { # run <output> <ffmpeg args...>
   local out="$1"; shift
   if [[ -e "$out" && "$FORCE" -eq 0 ]]; then echo "  skip (exists) $out"; return; fi
-  ffmpeg -v error -y "$@" "$out"
+  ffmpeg -nostdin -v error -y "$@" "$out"
   echo "  wrote $out"
 }
 
